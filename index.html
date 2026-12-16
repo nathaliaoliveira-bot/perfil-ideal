@@ -977,7 +977,7 @@ async function sendNow(){
 }
 $('#send').addEventListener('click',sendNow);
 /* Acesso por link exclusivo: ?c=codigo, conferido na aba Acessos da planilha */
-async function gateAsk(){if(!ACODE)return{ok:false,motivo:'sem_codigo'};const r=await fetch(CONFIG.webhook+'?acao=validar&c='+encodeURIComponent(ACODE),{cache:'no-store'});return r.json()}
+async function gateAsk(){if(!ACODE)return{ok:false,motivo:'sem_codigo'};const r=await fetch(CONFIG.webhook+'?acao=validar&codigo='+encodeURIComponent(ACODE)+'&t='+Date.now());return r.json()}
 const gateMsg=m=>m==='usado'?'Este link já foi usado para enviar um parecer.':m==='expirado'?'Este link expirou.':m==='sem_codigo'?'Este formulário é aberto por um link exclusivo enviado pela Escol.ai.':m==='rede'?'Não foi possível conferir o seu link agora. Verifique a conexão e recarregue a página.':'Este link não está ativo.';
 function gateFail(m){const bt=$('#start');bt.hidden=true;bt.disabled=true;let n=$('#gateMsg');if(!n){n=document.createElement('p');n.id='gateMsg';n.className='gate';$('.capa-cta').prepend(n)}n.innerHTML=`<b>${gateMsg(m)}</b>${m==='rede'?'':'<br>Se você precisa responder, fale com a Escol.ai para receber um novo link.'}`}
 async function gateCheck(){
