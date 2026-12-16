@@ -204,9 +204,12 @@ body.inside .hero{padding:12px 0 18px}body.inside .hero h1{font-size:clamp(21px,
 <h2>Quem é o profissional ideal para a sua empresa?</h2>
 <p class="sub">Responda pensando no que o dia a dia da empresa exige de quem trabalha nela, não no candidato dos sonhos.</p>
 <div class="fl">
+<label>Qual a área da posição? *<input data-k="area" list="areaOpts" placeholder="Ex.: Comercial" autocomplete="off"></label>
+<label>Qual o cargo?<input data-k="cargoVaga" placeholder="Ex.: Analista de Customer Success"></label>
 <label class="full">Em uma frase, quem dá certo na sua empresa? Ou diga quais são os valores da sua empresa.<input data-k="missao.titulo" placeholder="Ex.: Gente que resolve e aprende rápido"></label>
 <label class="full">O que a empresa espera de quem entra, em um resumo curto<textarea rows="3" data-k="missao.resumo" placeholder="Ex.: Assumir as próprias entregas, trocar com outras áreas e crescer junto com a empresa…"></textarea></label>
 </div>
+<datalist id="areaOpts"></datalist>
 </section>
 
 <section class="step card" data-step="1" hidden>
@@ -556,7 +559,12 @@ const rHab=tagList('hab','#habSug','#habIn','#habAdd','#habList',()=>HAB);
 const rDna=tagList('dna','#dnaSug','#dnaIn','#dnaAdd','#dnaList',()=>AREAS[st.area]?.dna||[]);
 function rArea(){
  const chip=a=>`<button type="button" class="chip${st.area===a?' on':''}" data-a="${esc(a)}" aria-pressed="${st.area===a}">${esc(a)}</button>`;
+ {const ai=$('[data-k=area]');if(ai&&document.activeElement!==ai)ai.value=st.area||''}
  $('#areaChips').innerHTML=Object.keys(AREAS).map(chip).join('')+st.areasExtra.map((a,i)=>`<span class="cw">${chip(a)}<button type="button" class="rmx" data-ra="${i}" aria-label="Remover ${esc(a)}">×</button></span>`).join('');rDna()}
+$('#areaOpts').innerHTML=Object.keys(AREAS).map(a=>`<option value="${esc(a)}"></option>`).join('');
+$('[data-k=area]').addEventListener('change',e=>{const v=e.target.value.trim();if(!v){st.area='';save();rArea();rReqSug();return}
+ const n=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const hit=[...Object.keys(AREAS),...st.areasExtra].find(a=>n(a)===n(v));
+ if(hit)st.area=hit;else{st.areasExtra.push(v);st.area=v}e.target.value=st.area;save();rArea();rReqSug()});
 $('#areaChips').addEventListener('click',e=>{const r=e.target.closest('[data-ra]');
  if(r){const a=st.areasExtra.splice(+r.dataset.ra,1)[0];if(st.area===a)st.area='';save();rArea();rReqSug();return}
  const b=e.target.closest('[data-a]');if(!b)return;st.area=st.area===b.dataset.a?'':b.dataset.a;save();rArea();rReqSug()});
@@ -677,18 +685,26 @@ const TR={D:'decide rápido, assume desafios e puxa resultado',I:'se comunica co
 const TS={D:'iniciativa e senso de urgência',I:'boa comunicação e trato com pessoas',S:'constância e disposição para colaborar',C:'rigor e cuidado com a qualidade'};
 const LOW={D:'disputar espaço ou decidir tudo sozinho',I:'exposição constante e muita interação social',S:'rotina estável e tarefas repetitivas',C:'normas rígidas e checagens detalhadas'};
 const lst=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+const qt=t=>String(t||'').trim().replace(/[\s.;,!]+$/,'');
+const alvoTxt=(o,e)=>{const cg=(o.cargo||'').trim(),ar=(o.area&&o.area.nome||'').trim(),emp=o.empresa?`<b>${e(o.empresa)}</b>`:'';
+ if(cg&&ar)return`para a posição de <b>${e(cg)}</b> na área de <b>${e(ar)}</b>${emp?` da empresa ${emp}`:''}`;
+ if(ar)return`para a área de <b>${e(ar)}</b>${emp?` da empresa ${emp}`:''}`;
+ if(cg)return`para a posição de <b>${e(cg)}</b>${emp?` na empresa ${emp}`:''}`;
+ return emp?`para a empresa ${emp}`:'para a empresa'};
 function story(o){
  const pr=o._pr,c=o._c,p=o.disc,ord=pr.ord,e=esc,pc=f=>`${F[f].n} ${p[f]}%`;
- const quem=o.empresa?`a empresa <b>${e(o.empresa)}</b>`:'a empresa',foco=o.cargo?` para ${e(o.cargo)}`:'';
+ const alvo=alvoTxt(o,e);
  const P=[];
- if(pr.code==='EQ')P.push(`O profissional ideal${foco} para ${quem} é <b>versátil</b>: transita entre estilos e se ajusta ao que cada situação pede, sem um traço dominante.`);
- else{const m=pr.code[0],s2=pr.code[1];P.push(`O profissional ideal${foco} para ${quem} tem perfil <b>${e(o.perfil.nome)}</b>: alguém que ${TR[m]} (${pc(m)})${s2?`, com ${TS[s2]} (${pc(s2)})`:''}.`)}
+ if(pr.code==='EQ')P.push(`O profissional ideal ${alvo} é <b>versátil</b>: transita entre estilos e se ajusta ao que cada situação pede, sem um traço dominante.`);
+ else{const m=pr.code[0],s2=pr.code[1];P.push(`O profissional ideal ${alvo} tem perfil <b>${e(o.perfil.nome)}</b>: alguém que ${TR[m]} (${pc(m)})${s2?`, com ${TS[s2]} (${pc(s2)})`:''}.`)}
  const rit=c.a>.25?'ágil':c.a<-.25?'ponderado':'equilibrado',fo=c.b>.25?'nas pessoas':c.b<-.25?'nas tarefas':'em tarefas e pessoas na mesma medida';
  const top=[...COMP].sort((x,y)=>o.competencias[y.n]-o.competencias[x.n]).slice(0,3).map(k=>`<b>${e(k.n.toLowerCase())}</b>`);
  P.push(`O dia a dia pede um ritmo ${rit}, com foco ${fo}. Por isso, as competências que mais pesam são ${lst(top)}.`+(pr.code!=='EQ'?` Pesa menos ${LOW[ord[3]]} (${pc(ord[3])}).`:''));
-  const nk=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),seen=new Set(),tec=[...o.habilidades_tecnicas,...o.requisitos_tecnicos.filter(r=>r.peso>=4).map(r=>r.nome)].filter(x=>!seen.has(nk(x))&&seen.add(nk(x)));
+  const nk=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),seen=new Set(),tec=o.habilidades_tecnicas.filter(x=>!seen.has(nk(x))&&seen.add(nk(x)));
+ const rq=o.requisitos_tecnicos.filter(r=>r.nome),mx=rq.length?Math.max(...rq.map(r=>+r.peso||0)):0,topR=rq.filter(r=>(+r.peso||0)===mx).slice(0,3).map(r=>`<b>${e(r.nome)}</b>`);
  let t='';
- if(tec.length)t+=`${t?' ':''}No técnico, conta a favor dominar ${lst(tec.map(e))}.`;
+ if(tec.length)t+=`No técnico, conta a favor dominar ${lst(tec.map(e))}.`;
+ if(topR.length)t+=`${t?' ':''}Entre os requisitos técnicos, ${topR.length>1?'os que mais pesam são':'o que mais pesa é'} ${lst(topR)}.`;
  if(t)P.push(t);
  return P;
 }
@@ -705,12 +721,25 @@ function cultura(o){
  const dna=o.dna_empresa.map(x=>e(x.toLowerCase())),ad=o.area.dna.map(x=>e(x.toLowerCase()));
  let t='';
  if(dna.length)t=`Na prática, é quem vive o DNA da empresa no dia a dia: ${lst(dna)}.`;
- if(o.area.nome&&ad.length)t+=`${t?' ':''}Na área ${e(o.area.nome)}, isso aparece em ${lst(ad)}.`;
+ if(o.area.nome&&ad.length)t+=`${t?' ':''}Na área de ${e(o.area.nome)}, isso aparece em ${lst(ad)}.`;
  if(t)P.push(t);
+ const cg=(o.cargo||'').trim(),res=qt(o.missao.resumo),cx=o.contexto||{},ent=qt(cx.entrega),dia=qt(cx.dia),his=qt(cx.historico);
+ const Q=[];
+ if(res)Q.push(`a empresa espera “${e(res)}”`);
+ if(ent)Q.push(`a entrega dos primeiros 90 dias é “${e(ent)}”`);
+ let u='';
+ if(Q.length)u=`${cg?`Para a posição de <b>${e(cg)}</b>`:'Para essa posição'}, ${Q.join(', e ')}.`;
+ if(dia)u+=`${u?' ':''}A rotina foi descrita como “${e(dia)}”, o que pede um ritmo ${rit}, ${fo}.`;
+ if(his)u+=`${u?' ':''}Como referência, sobre quem deu certo ou não, a empresa contou: “${e(his)}”.`;
+ if(u)P.push(u);
  return P;
 }
 const descOf=pr=>pr.code==='EQ'?MAIN.EQ:MAIN[pr.code[0]]+(pr.code[1]?' '+SEC[pr.code[1]]:'');
-const qsOf=pr=>pr.code==='EQ'?[QS.D[0],QS.I[0],QS.S[0],QS.C[0]]:[...QS[pr.code[0]],...(pr.code[1]?[QS[pr.code[1]][0]]:[])];
+const qsOf=(pr,o)=>{const base=pr.code==='EQ'?[QS.D[0],QS.I[0],QS.S[0],QS.C[0]]:[...QS[pr.code[0]],...(pr.code[1]?[QS[pr.code[1]][0]]:[])];
+ if(!o)return base;const extra=[],cg=(o.cargo||'').trim(),ent=qt(o.contexto&&o.contexto.entrega),ad=(o.area&&o.area.dna||[])[0];
+ if(ent)extra.push(`Como você organizaria os seus primeiros 90 dias${cg?` como ${cg}`:''} para atender a esta expectativa da empresa: “${ent}”?`);
+ if(ad)extra.push(`Conte uma situação real em que você lidou com ${ad.toLowerCase()}${o.area.nome?` na área de ${o.area.nome}`:''}. O que fez e qual foi o resultado?`);
+ return[...extra,...base]};
 const plainTxt=(a,sep=' ')=>a.join(sep).replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 const outJson=o=>{const {_pr,_c,...r}=o;return JSON.stringify({...r,texto_perfil:plainTxt(story(o)),texto_cultura:plainTxt(cultura(o),'\n\n')},null,2)};
 
@@ -728,9 +757,9 @@ function rResult(){
  $('#oReq').innerHTML=st.req.length?[...st.req].sort((a,b)=>b.p-a.p).map(q=>`<div class="rqo"><span>${esc(q.n)}</span><span class="dots" aria-label="Peso ${q.p}">${[1,2,3,4,5].map(v=>`<i class="${v<=q.p?'on':''}"></i>`).join('')}</span></div>`).join(''):'<p class="empty">Nenhum requisito informado.</p>';
  const cx=[['Primeiros 90 dias',st.ctx.entrega],['Quem deu certo ou não',st.ctx.historico],['Dia típico',st.ctx.dia]].filter(x=>x[1].trim());
  $('#oCtx').innerHTML=cx.length?cx.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join(''):'<dd class="empty">Sem contexto informado.</dd>';
- $('#oQs').innerHTML=qsOf(pr).map(q=>`<li>${esc(q)}</li>`).join('');
+  $('#oQs').innerHTML=qsOf(pr,o).map(q=>`<li>${esc(q)}</li>`).join('');
  $('#oDfx').innerHTML=FK.map(f=>`<div style="--k:${F[f].c}"><p><b style="color:${F[f].c}">${f}</b> · ${F[f].n} (${F[f].r})</p><p class="v">${o.disc[f]}%<span>${intD(o.disc[f])}</span></p><p>faixa ${o.disc_faixa_ideal[f][0]}–${o.disc_faixa_ideal[f][1]}</p></div>`).join('');
- $('#repMeta').textContent=[o.empresa,o.cargo||'Perfil geral da empresa',new Date().toLocaleDateString('pt-BR'),o.respondente.nome?'respondido por '+o.respondente.nome+(o.respondente.cargo?', '+o.respondente.cargo:''):''].filter(Boolean).join(' · ');
+ $('#repMeta').textContent=[o.empresa,o.cargo||(o.area&&o.area.nome?'':'Perfil geral da empresa'),o.area&&o.area.nome?'Área de '+o.area.nome:'',new Date().toLocaleDateString('pt-BR'),o.respondente.nome?'respondido por '+o.respondente.nome+(o.respondente.cargo?', '+o.respondente.cargo:''):''].filter(Boolean).join(' · ');
  drawRadars();
  if(CONFIG.email){const sub=`Perfil ideal · ${last.empresa||''}`,body=summary();$('#mail').href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body.slice(0,1800))}`}
  sendUI();
@@ -852,7 +881,7 @@ function makePdf(o,jsPDF){
  if(!o.alertas.length)para('Nada pendente: as respostas estão completas e consistentes entre si.',10);
  o.alertas.forEach(a=>{font(10);const ls=doc.splitTextToSize(a,CW-6);ensure(ls.length*4.6+2);doc.setFillColor(...RED);doc.rect(M,y-3.4,1,ls.length*4.6,'F');doc.text(ls,M+5,y);y+=ls.length*4.6+3});
  head('Perguntas para validar na entrevista');
- qsOf(o._pr).forEach((q,i)=>{para(`${i+1}. ${q}`,10);y+=1.5});
+ qsOf(o._pr,o).forEach((q,i)=>{para(`${i+1}. ${q}`,10);y+=1.5});
  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);font(8,'normal',MUT);doc.text(`Escol.ai · Perfil ideal · ${o.empresa||''}`,M,290);doc.text(`${i}/${n}`,W-M,290,{align:'right'})}
  return doc;
 }
@@ -999,6 +1028,8 @@ $('#reset')?.addEventListener('click',e=>{if(!armed){armed=true;e.target.textCon
 function check(i){
  if(i===0&&!st.nome.trim())return'Informe seu nome.';
  if(i===0&&!st.empresa.trim())return'Informe o nome da empresa.';
+ if(i===0&&!String(st.area||'').trim())return'Informe a área da posição.';
+ if(i===1&&!String(st.area||'').trim())return'Escolha a área da posição.';
  if(i===3){const k=st.rank.findIndex(r=>r.length<4);if(k>-1)return`Ordene todas as opções do grupo ${k+1}.`}
  if(i===4){const k=st.scale.findIndex(v=>!v);if(k>-1)return`Falta responder: “${SCALES[k][0]}”.`;const a=st.axis.findIndex(v=>!v);if(a>-1)return`Falta marcar o eixo ${AXES[a].n.toLowerCase()}.`}
  return'';
