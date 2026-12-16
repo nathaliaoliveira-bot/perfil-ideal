@@ -125,9 +125,9 @@ main.app-enter{animation-delay:.08s}
 .pdfcap.light .rh-story p,.pdfcap.light .rh-desc{color:#2a2a28}
 .pdfcap.light .rh-story b{color:#131313}
 .pdft{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px}
-.pdft span{padding:0 8px 0 10px;color:var(--mute);font-size:13px}
+.pdft span{padding:0 8px 0 12px;color:var(--ink);font-weight:600;font-size:14px}
 .pdft button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);cursor:pointer;font-weight:600;transition:background-color .2s,color .2s}
-.pdft button.on{background:var(--accs);color:var(--ink)}
+.pdft button{color:var(--ink);background:var(--field);border:1px solid var(--line)}.pdft button:hover{border-color:var(--acct)}.pdft button[data-pt=light]{background:#f4f4ee;color:#131313;border-color:#d2d2c4}
 </style>
 </head>
 <body>
@@ -436,7 +436,7 @@ details pre{background:var(--field);border:1px solid var(--line);border-radius:1
 <div class="fbtns"><button type="button" class="btn pri big" id="send">Salvar e enviar</button><button type="button" class="btn big" id="edit">Editar e revisar</button></div>
 <p class="ok" id="cpMsg" role="status"></p>
 </div>
-<div class="acts"><button type="button" class="btn" id="pdf">Baixar PDF</button><div class="pdft" role="group" aria-label="Cor do PDF"><span>Cor</span><button type="button" data-pt="dark" class="on" aria-pressed="true">Escuro</button><button type="button" data-pt="light" aria-pressed="false">Claro</button></div><button type="button" class="btn" id="cpTxt">Copiar resumo</button><a class="btn" id="mail" hidden style="display:inline-flex;align-items:center;text-decoration:none">Enviar por e-mail</a></div>
+<div class="acts"><button type="button" class="btn" id="pdf" hidden>Baixar PDF</button><div class="pdft" role="group" aria-label="Baixar PDF"><span>Baixar PDF</span><button type="button" data-pt="dark">Escuro</button><button type="button" data-pt="light">Claro</button></div><button type="button" class="btn" id="cpTxt">Copiar resumo</button><a class="btn" id="mail" hidden style="display:inline-flex;align-items:center;text-decoration:none">Enviar por e-mail</a></div>
 <details><summary>Como os números são calculados</summary><div class="how">
 <p><b>DISC.</b> 55% vem da ordem das prioridades (escolha forçada, como no teste de perfil), 30% das escalas do ambiente, comparadas entre si para não premiar quem marca tudo alto, e 15% dos eixos ritmo e foco. O resultado vira percentual de 8 a 55 por fator e soma 100, na mesma escala do perfil natural dos candidatos.</p>
 <p><b>Competências.</b> A base é a regra do botão “Sugerir pelo comportamento ideal” da plataforma. Essencial sobe para pelo menos 85; secundária fica em no máximo 35.</p>
@@ -1044,7 +1044,7 @@ function capaHide(){
  c.classList.add('leave');setTimeout(done,560);
 }
 $('#start').addEventListener('click',capaHide);
-$$('.pdft button').forEach(b=>b.addEventListener('click',()=>{pdfTheme=b.dataset.pt;$$('.pdft button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}));
+$$('.pdft button').forEach(b=>b.addEventListener('click',()=>{pdfTheme=b.dataset.pt;const pb=$('#pdf');if(pb)pb.click()}));
 $('#f').addEventListener('input',()=>{if($('#err').textContent)$('#err').textContent=''});
 
 function renderAll(){rEmp();rHab();rArea();rRank();rScales();rComp();rReq()}
