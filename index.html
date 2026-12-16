@@ -77,7 +77,7 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acct);ou
 <h2>A empresa e quem responde</h2>
 <p class="sub">Para o recrutador saber de quem é o olhar e o que a empresa espera de quem entra.</p>
 <div class="fl">
-<label>Seu nome<input data-k="nome" autocomplete="name"></label>
+<label>Seu nome *<input data-k="nome" autocomplete="name"></label>
 <label>Seu cargo<input data-k="cargoResp" placeholder="Ex.: Gerente comercial"></label>
 <label>Empresa *<input data-k="empresa" autocomplete="organization"></label>
 <label>Cargo ou área, se quiser focar<input data-k="cargoVaga" placeholder="Deixe em branco para um perfil geral"></label>
@@ -297,7 +297,7 @@ details pre{background:var(--field);border:1px solid var(--line);border-radius:1
 <div class="card wide"><h3>Perguntas para validar na entrevista</h3><p class="sub">Peça exemplos reais. O DISC indica tendências, quem confirma é a conversa.</p><ol class="qs" id="oQs"></ol></div>
 </div>
 <div class="acts">
-<button type="button" class="btn pri" id="send" hidden>Enviar respostas</button>
+<button type="button" class="btn pri" id="send" hidden>Enviar de novo</button>
 <button type="button" class="btn" id="pdf">Baixar PDF</button>
 <a class="btn" id="mail" hidden style="display:inline-flex;align-items:center;text-decoration:none">Enviar por e-mail</a>
 <button type="button" class="btn" id="cpTxt">Copiar resumo</button>
@@ -578,7 +578,7 @@ function rResult(){
  $('#repMeta').textContent=[o.empresa,o.cargo||'Perfil geral da empresa',new Date().toLocaleDateString('pt-BR'),o.respondente.nome?'respondido por '+o.respondente.nome+(o.respondente.cargo?', '+o.respondente.cargo:''):''].filter(Boolean).join(' · ');
  drawRadars();
  if(CONFIG.email){const sub=`Perfil ideal · ${last.empresa||''}`,body=summary();$('#mail').href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body.slice(0,1800))}`}
- sent=false;$('#send').disabled=false;$('#send').textContent='Enviar respostas';
+ autoSend();
 }
 
 function summary(){const o=last;return[
@@ -707,7 +707,6 @@ const CONFIG={
  webhook:'https://script.google.com/macros/s/AKfycbxD37Q-stkEES5Hx9-6Bcv-LEM2a9IwylIIE7FPEwcAfmWO-PpbT3z24r5yFifejdA-/exec',
  email:''
 };
-if(CONFIG.webhook)$('#send').hidden=false;
 if(CONFIG.email)$('#mail').hidden=false;
 const fileName=()=>`Perfil ideal ${(last.empresa||'empresa').replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||'empresa'}.pdf`;
 $('#pdf').addEventListener('click',()=>{
@@ -715,12 +714,16 @@ $('#pdf').addEventListener('click',()=>{
  if(!window.jspdf){$('#cpMsg').textContent='O gerador de PDF não carregou. Verifique a conexão e recarregue a página.';return}
  try{makePdf(last,window.jspdf.jsPDF).save(fileName());$('#cpMsg').textContent='PDF baixado.'}catch(e){$('#cpMsg').textContent='Não foi possível montar o PDF.'}
 });
-let sent=false;
-$('#send').addEventListener('click',async e=>{
- if(!last||sent)return;e.target.disabled=true;$('#cpMsg').textContent='Enviando…';
- try{await fetch(CONFIG.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:outJson(last)});sent=true;$('#cpMsg').textContent='Respostas enviadas. Obrigado!';e.target.textContent='Enviado'}
- catch(err){e.target.disabled=false;$('#cpMsg').textContent='Não foi possível enviar. Verifique a conexão e tente de novo, ou baixe o PDF.'}
-});
+/* envio automático ao concluir: uma vez por parecer */
+async function autoSend(force){
+ if(!CONFIG.webhook||!last)return;
+ const body=outJson(last),key=body.replace(/"respondido_em": "[^"]*",?/,'');
+ if(!force&&st.sentKey===key){$('#cpMsg').textContent='Seu parecer já foi enviado para a Escol.ai.';return}
+ $('#cpMsg').textContent='Enviando seu parecer para a Escol.ai…';$('#send').hidden=true;
+ try{await fetch(CONFIG.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});st.sentKey=key;save();$('#cpMsg').textContent='Pronto! Seu parecer foi enviado para a Escol.ai.'}
+ catch(err){$('#send').hidden=false;$('#cpMsg').textContent='Não foi possível enviar. Verifique a conexão e clique em "Enviar de novo".'}
+}
+$('#send').addEventListener('click',()=>autoSend(true));
 $('#cpTxt').addEventListener('click',()=>copy(summary()));
 $('#edit').addEventListener('click',()=>go(0));
 let armed=false;
@@ -729,6 +732,7 @@ $('#reset').addEventListener('click',e=>{if(!armed){armed=true;e.target.textCont
 
 /* navegação */
 function check(i){
+ if(i===0&&!st.nome.trim())return'Informe seu nome.';
  if(i===0&&!st.empresa.trim())return'Informe o nome da empresa.';
  if(i===3){const k=st.rank.findIndex(r=>r.length<4);if(k>-1)return`Ordene todas as opções do grupo ${k+1}.`}
  if(i===4){const k=st.scale.findIndex(v=>!v);if(k>-1)return`Falta responder: “${SCALES[k][0]}”.`;const a=st.axis.findIndex(v=>!v);if(a>-1)return`Falta marcar o eixo ${AXES[a].n.toLowerCase()}.`}
