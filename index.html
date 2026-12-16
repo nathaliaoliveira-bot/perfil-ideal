@@ -113,6 +113,7 @@ main.app-enter{animation-delay:.08s}
 .pdfcap .rh-main{grid-template-columns:none}
 .pdfcap h2,.pdfcap h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#eaeadf!important;-webkit-text-fill-color:currentColor!important}
 .pdfcap *{animation:none!important;transition:none!important}
+.gate{width:100%;margin:0 0 4px;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,90,90,.35);background:rgba(200,62,77,.12);color:#f1d4d7;font-size:15px;line-height:1.5}.gate b{color:#fff;font-weight:600}
 .pdfcap .dfx{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .dfx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 .dfx div{background:var(--field);border:1px solid var(--line);border-top:3px solid var(--k);border-radius:12px;padding:10px 12px}
@@ -527,7 +528,8 @@ const QS={D:['Conte uma decisão importante que você tomou sem ter todas as inf
 const mt=location.hash.match(/vaga-(\d+)/);
 const VAGA=mt?mt[1]:'';
 if(VAGA)$('#vagaTag').textContent='Vaga #'+VAGA;
-const KEY='perfil-ideal-'+(VAGA||'338');
+const ACODE=(new URLSearchParams(location.search).get('c')||'').trim();
+const KEY='perfil-ideal-'+(ACODE||VAGA||'338');
 const blank=()=>({step:0,nome:'',cargoResp:'',empresa:'',cargoVaga:'',missao:{titulo:'',resumo:''},dnaEmp:[],hab:[],areasExtra:[],area:'',dna:[],ctx:{entrega:'',historico:'',dia:''},rank:RANK.map(()=>[]),scale:SCALES.map(()=>0),axis:[0,0],comp:Object.fromEntries(COMP.map(c=>[c.n,'base'])),req:[]});
 let st=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.rank)&&s.rank.length===RANK.length){st=Object.assign(blank(),s);st.missao=Object.assign({titulo:'',resumo:''},s.missao);if(!Array.isArray(st.axis))st.axis=[0,0];if(!Array.isArray(st.hab))st.hab=[];if(!Array.isArray(st.areasExtra))st.areasExtra=[];if(st.area&&!AREAS[st.area]&&!st.areasExtra.includes(st.area))st.areasExtra.push(st.area);Object.keys(st.comp).forEach(k=>{if(st.comp[k]==='imp')st.comp[k]='base'});COMP.forEach(c=>{if(!st.comp[c.n])st.comp[c.n]='base'})}}catch(e){}
@@ -969,10 +971,24 @@ async function mediaFor(){
 async function sendNow(){
  if(!CONFIG.webhook||!last)return;const bt=$('#send');
  bt.disabled=true;bt.textContent='Enviando…';
- try{const p=JSON.parse(outJson(last));p._media=await mediaFor();await fetch(CONFIG.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});st.sentKey=keyOf();save();sendUI()}
+ try{const v=await gateAsk();if(!v.ok){bt.disabled=true;bt.textContent='Link inativo';$('#cpMsg').textContent=gateMsg(v.motivo)+' Fale com a Escol.ai.';return}
+  const p=JSON.parse(outJson(last));p._codigo=ACODE;p._media=await mediaFor();await fetch(CONFIG.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});st.sentKey=keyOf();save();sendUI()}
  catch(err){bt.disabled=false;bt.textContent='Tentar de novo';$('#cpMsg').textContent='Não foi possível enviar. Verifique a conexão e tente de novo.'}
 }
 $('#send').addEventListener('click',sendNow);
+/* Acesso por link exclusivo: ?c=codigo, conferido na aba Acessos da planilha */
+async function gateAsk(){if(!ACODE)return{ok:false,motivo:'sem_codigo'};const r=await fetch(CONFIG.webhook+'?acao=validar&c='+encodeURIComponent(ACODE),{cache:'no-store'});return r.json()}
+const gateMsg=m=>m==='usado'?'Este link já foi usado para enviar um parecer.':m==='expirado'?'Este link expirou.':m==='sem_codigo'?'Este formulário é aberto por um link exclusivo enviado pela Escol.ai.':m==='rede'?'Não foi possível conferir o seu link agora. Verifique a conexão e recarregue a página.':'Este link não está ativo.';
+function gateFail(m){const bt=$('#start');bt.hidden=true;bt.disabled=true;let n=$('#gateMsg');if(!n){n=document.createElement('p');n.id='gateMsg';n.className='gate';$('.capa-cta').prepend(n)}n.innerHTML=`<b>${gateMsg(m)}</b>${m==='rede'?'':'<br>Se você precisa responder, fale com a Escol.ai para receber um novo link.'}`}
+async function gateCheck(){
+ const bt=$('#start'),tx=$('#startTxt');bt.disabled=true;tx.textContent='Conferindo seu link…';
+ let v;try{v=await gateAsk()}catch(e){v={ok:false,motivo:'rede'}}
+ if(!v.ok){gateFail(v.motivo);return}
+ $('#vagaTag').textContent=$('#capaTag').textContent=v.empresa||'Perfil ideal';
+ if(!st.empresa&&v.empresa){st.empresa=v.empresa;save();const f=$('[data-k=empresa]');if(f)f.value=v.empresa}
+ bt.disabled=false;tx.textContent=st.step>=7?'Ver o parecer':st.step>0?`Continuar da etapa ${st.step+1}`:'Começar mapeamento';
+}
+setTimeout(gateCheck,0);
 $('#cpTxt').addEventListener('click',()=>copy(summary()));
 $('#edit').addEventListener('click',()=>go(0));
 let armed=false;
