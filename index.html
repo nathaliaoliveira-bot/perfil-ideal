@@ -77,8 +77,7 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acct);ou
 <div class="fl">
 <label>Seu nome *<input data-k="nome" autocomplete="name"></label>
 <label>Seu cargo<input data-k="cargoResp" placeholder="Ex.: Gerente comercial"></label>
-<label>Empresa *<input data-k="empresa" autocomplete="organization"></label>
-<label>Cargo ou área, se quiser focar<input data-k="cargoVaga" placeholder="Deixe em branco para um perfil geral"></label>
+<label class="full">Empresa *<input data-k="empresa" autocomplete="organization"></label>
 <label class="full">Em uma frase, quem dá certo na sua empresa? Ou diga quais são os valores da sua empresa.<input data-k="missao.titulo" placeholder="Ex.: Gente que resolve, aprende rápido e cuida do cliente"></label>
 <label class="full">O que a empresa espera de quem entra, em um resumo curto<textarea rows="3" data-k="missao.resumo" placeholder="Ex.: Assumir as próprias entregas, trocar com outras áreas e crescer junto com a empresa…"></textarea></label>
 </div>
@@ -725,10 +724,33 @@ function sendUI(){
  bt.disabled=done;bt.textContent=done?'Parecer enviado ✓':'Salvar resultados e enviar';
  $('#cpMsg').textContent=done?'Seu parecer foi salvo e enviado para a Escol.ai. Se editar as respostas, você poderá enviar de novo.':'';
 }
+/* imagens e PDF que vão no e-mail */
+async function radarPng(o){
+ const MAP={'var(--line)':'#dcdcd2','var(--ink)':'#131313','var(--field)':'#ffffff','var(--D)':'#c83e4d','var(--I)':'#e0a23a','var(--S)':'#2e9e73','var(--C)':'#6d5edd'};
+ const mk=()=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:-10000px;top:0;width:548px';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');d.appendChild(s);document.body.appendChild(d);return s};
+ const sD=mk(),sC=mk();radarD(sD,o);radarC(sC,o);
+ const toImg=async s=>{let [,,w,h]=s.getAttribute('viewBox').split(' ').map(Number);const px=70;s.setAttribute('viewBox',`${-px} 0 ${w+2*px} ${h}`);w+=2*px;s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width',w);s.setAttribute('height',h);
+  let t=new XMLSerializer().serializeToString(s);Object.entries(MAP).forEach(([k,v])=>{t=t.split(k).join(v)});
+  t=t.replace(/(<svg[^>]*>)/,'$1<style>text{font-family:Arial,Helvetica,sans-serif;fill:#131313}</style>');
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t);await im.decode();return{im,w,h}};
+ const a=await toImg(sD),c=await toImg(sC);sD.parentNode.remove();sC.parentNode.remove();
+ const k=1.5,W=a.w+c.w+60,H=Math.max(a.h,c.h)+56,cv=document.createElement('canvas');cv.width=W*k;cv.height=H*k;const x=cv.getContext('2d');x.scale(k,k);
+ x.fillStyle='#ffffff';x.fillRect(0,0,W,H);x.fillStyle='#6b6b66';x.font='13px Arial';x.fillText('DISC · percentual de cada fator',20,26);x.fillText('Competências por fator · 0 a 100',a.w+40,26);
+ x.drawImage(a.im,20,40,a.w,a.h);x.drawImage(c.im,a.w+40,40,c.w,c.h);
+ return cv.toDataURL('image/png').split(',')[1];
+}
+async function mediaFor(){
+ const m={};
+ try{m.logo=document.querySelector('.logo').src.split(',')[1]}catch(e){}
+ try{const c=document.createElement('canvas');c.width=640;c.height=8;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,640,0);[[0,'#c83e4d'],[.42,'#e1c2a7'],[.74,'#6d5edd'],[1,'#4d2fe0']].forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,640,8);m.grad=c.toDataURL('image/png').split(',')[1]}catch(e){}
+ try{m.radar=await radarPng(last)}catch(e){}
+ try{if(window.jspdf)m.pdf=makePdf(last,window.jspdf.jsPDF).output('datauristring').split(',')[1]}catch(e){}
+ return m;
+}
 async function sendNow(){
  if(!CONFIG.webhook||!last)return;const bt=$('#send');
  bt.disabled=true;bt.textContent='Enviando…';
- try{await fetch(CONFIG.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:outJson(last)});st.sentKey=keyOf();save();sendUI()}
+ try{const p=JSON.parse(outJson(last));p._media=await mediaFor();await fetch(CONFIG.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});st.sentKey=keyOf();save();sendUI()}
  catch(err){bt.disabled=false;bt.textContent='Tentar de novo';$('#cpMsg').textContent='Não foi possível enviar. Verifique a conexão e tente de novo.'}
 }
 $('#send').addEventListener('click',sendNow);
