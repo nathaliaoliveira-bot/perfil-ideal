@@ -302,7 +302,7 @@ details pre{background:var(--field);border:1px solid var(--line);border-radius:1
 </div>
 <div class="finish">
 <div><h3>Tudo certo com o parecer?</h3><p id="finTxt">Revise as informações acima. Se estiver tudo certo, salve e envie o parecer para a Escol.ai. Se quiser mudar algo, edite suas respostas.</p></div>
-<div class="fbtns"><button type="button" class="btn pri big" id="send">Salvar resultados e enviar</button><button type="button" class="btn big" id="edit">Editar respostas</button></div>
+<div class="fbtns"><button type="button" class="btn pri big" id="send">Salvar e enviar</button><button type="button" class="btn big" id="edit">Editar respostas</button></div>
 <p class="ok" id="cpMsg" role="status"></p>
 </div>
 <div class="acts"><button type="button" class="btn" id="pdf">Baixar PDF</button><a class="btn" id="mail" hidden style="display:inline-flex;align-items:center;text-decoration:none">Enviar por e-mail</a><button type="button" class="btn" id="cpTxt">Copiar resumo</button><button type="button" class="btn" id="reset">Começar de novo</button></div>
@@ -721,7 +721,7 @@ $('#pdf').addEventListener('click',()=>{
 const keyOf=()=>outJson(last).replace(/"respondido_em": "[^"]*",?/,'');
 function sendUI(){
  if(!last)return;const done=st.sentKey===keyOf(),bt=$('#send');
- bt.disabled=done;bt.textContent=done?'Parecer enviado ✓':'Salvar resultados e enviar';
+ bt.disabled=done;bt.textContent=done?'Parecer enviado ✓':'Salvar e enviar';
  $('#cpMsg').textContent=done?'Seu parecer foi salvo e enviado para a Escol.ai. Se editar as respostas, você poderá enviar de novo.':'';
 }
 /* imagens e PDF que vão no e-mail */
