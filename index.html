@@ -297,7 +297,6 @@ details pre{background:var(--field);border:1px solid var(--line);border-radius:1
 <button type="button" class="btn pri" id="send" hidden>Enviar respostas</button>
 <button type="button" class="btn" id="pdf">Baixar PDF</button>
 <a class="btn" id="mail" hidden style="display:inline-flex;align-items:center;text-decoration:none">Enviar por e-mail</a>
-<button type="button" class="btn" id="cpJson">Copiar JSON da plataforma</button>
 <button type="button" class="btn" id="cpTxt">Copiar resumo</button>
 <button type="button" class="btn" id="edit">Editar respostas</button>
 <button type="button" class="btn" id="reset">Começar de novo</button>
@@ -308,8 +307,7 @@ details pre{background:var(--field);border:1px solid var(--line);border-radius:1
 <p><b>Competências.</b> A base é a regra do botão “Sugerir pelo comportamento ideal” da plataforma. Essencial sobe para pelo menos 85; secundária fica em no máximo 35.</p>
 <p><b>Nome do perfil.</b> Fator principal mais o segundo quando ele passa de 25% e fica a menos de 15 pontos do primeiro. Se os quatro ficam a menos de 10 pontos entre si, o perfil é adaptável.</p>
 </div></details>
-<details id="jsonBox"><summary>Ver JSON para a plataforma</summary><pre id="jsonOut"></pre></details>
-<p class="note">Na plataforma: Arquitetura do Talento → vaga → Editar perfil ideal. O mesmo perfil pode ser usado em todas as vagas da empresa. Os campos seguem a mesma ordem do editor. Suas respostas ficam salvas neste navegador até você enviar ou começar de novo.</p>
+<p class="note">Na plataforma: Arquitetura do Talento → vaga → Editar perfil ideal. O mesmo perfil pode ser usado em todas as vagas da empresa. Suas respostas ficam salvas neste navegador até você enviar ou começar de novo.</p>
 </section>
 </main>
 
@@ -554,7 +552,6 @@ function rResult(){
  const cx=[['Primeiros 90 dias',st.ctx.entrega],['Quem deu certo ou não',st.ctx.historico],['Dia típico',st.ctx.dia]].filter(x=>x[1].trim());
  $('#oCtx').innerHTML=cx.length?cx.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join(''):'<dd class="empty">Sem contexto informado.</dd>';
  $('#oQs').innerHTML=qsOf(pr).map(q=>`<li>${esc(q)}</li>`).join('');
- $('#jsonOut').textContent=outJson(o);
  $('#repMeta').textContent=[o.cargo||'Perfil geral da empresa',new Date().toLocaleDateString('pt-BR'),o.respondente.nome?'respondido por '+o.respondente.nome+(o.respondente.cargo?', '+o.respondente.cargo:''):''].filter(Boolean).join(' · ');
  drawRadars();
  if(CONFIG.email){const sub=`Perfil ideal · ${last.empresa||''}`,body=summary();$('#mail').href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body.slice(0,1800))}`}
@@ -682,7 +679,7 @@ function makePdf(o,jsPDF){
  return doc;
 }
 
-async function copy(t){try{await navigator.clipboard.writeText(t);$('#cpMsg').textContent='Copiado.'}catch(e){$('#jsonBox').open=true;$('#cpMsg').textContent='O navegador bloqueou a cópia. Selecione o JSON abaixo e copie.'}}
+async function copy(t){try{await navigator.clipboard.writeText(t);$('#cpMsg').textContent='Copiado.'}catch(e){$('#cpMsg').textContent='O navegador bloqueou a cópia. Tente de novo ou baixe o PDF.'}}
 /* Envio das respostas */
 const CONFIG={
  webhook:'https://script.google.com/macros/s/AKfycbxD37Q-stkEES5Hx9-6Bcv-LEM2a9IwylIIE7FPEwcAfmWO-PpbT3z24r5yFifejdA-/exec',
@@ -702,7 +699,6 @@ $('#send').addEventListener('click',async e=>{
  try{await fetch(CONFIG.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:outJson(last)});sent=true;$('#cpMsg').textContent='Respostas enviadas. Obrigado!';e.target.textContent='Enviado'}
  catch(err){e.target.disabled=false;$('#cpMsg').textContent='Não foi possível enviar. Verifique a conexão e tente de novo, ou baixe o PDF.'}
 });
-$('#cpJson').addEventListener('click',()=>copy(outJson(last)));
 $('#cpTxt').addEventListener('click',()=>copy(summary()));
 $('#edit').addEventListener('click',()=>go(0));
 let armed=false;
