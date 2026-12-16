@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfil ideal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%23131313%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2226%22 text-anchor=%22middle%22 fill=%22%236d5edd%22%3Ee.ai%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#eaeadf,#131313);--card:light-dark(#f7f7f1,#1b1b1d);--field:light-dark(#fff,#0e0e0f);--line:light-dark(#d2d2c4,#2b2b30);--ink:light-dark(#131313,#eaeadf);--mute:light-dark(#5a5a55,#a4a49b);--acc:#4d2fe0;--acct:light-dark(#4d2fe0,#9a8ff3);--accs:light-dark(#e1dcfb,#221a58);--grad:linear-gradient(100deg,#c83e4d,#e1c2a7 42%,#6d5edd 74%,#4d2fe0);--D:#d2541f;--I:#dca812;--S:#1f8a5b;--C:#2f56d6;--warn:light-dark(#a3323f,#ec8d96);--hd:"Space Grotesk",Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0;line-height:1.1;font-family:var(--hd);font-weight:600}
+button,input,textarea{font:inherit;color:inherit}
+input,textarea{width:100%;font-size:16px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acct);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--field);cursor:pointer;font-size:14px}
+.chip.on{background:var(--accs);border-color:var(--acct)}
+.cw{display:inline-flex;align-items:center}.cw .chip{border-radius:999px 0 0 999px;border-right:0}.cw .rmx{min-height:38px;width:34px;border:1px solid var(--line);border-left:0;border-radius:0 999px 999px 0;background:var(--field);color:var(--mute);cursor:pointer;font-size:16px}.cw .chip.on+.rmx{background:var(--accs);border-color:var(--acct)}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:hidden;background:#131313;color:#eaeadf;border-bottom:1px solid #2b2b30}
+.top svg.curves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bar{position:relative;display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{height:22px;width:auto;display:block}
+.tag{font:500 12px/1 var(--mono);color:#cfcfc4;border:1px solid #3a3a40;border-radius:999px;padding:7px 12px}
+.hero{position:relative;padding:30px 0 34px;max-width:760px}
+.hero h1{font-size:clamp(32px,5.4vw,50px);letter-spacing:-.02em;line-height:1.05;font-weight:500}
+.hero p{color:#b9b9af;margin:14px 0 0;font-size:17px;max-width:600px}
+.prog{display:flex;align-items:center;gap:14px;margin:22px 0 18px;font-size:14px;color:var(--mute)}
+.prog .bar2{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+</style>
+<header class="top">
+<svg class="curves" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#c83e4d"/><stop offset=".45" stop-color="#e1c2a7"/><stop offset="1" stop-color="#4d2fe0"/></linearGradient></defs><path d="M780 -10 C 820 120, 900 190, 1210 230" fill="none" stroke="url(#gl)" stroke-width="1.6" opacity=".9"/><path d="M980 -10 C 1010 70, 1060 120, 1210 140" fill="none" stroke="#6d5edd" stroke-width="1.2" opacity=".7"/></svg>
+<div class="wrap">
+<div class="bar"><img class="logo" alt="Escol.ai" src="data:image/png;base64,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"><span class="tag" id="vagaTag">Perfil ideal</span></div>
+<section class="hero">
+<h1>Quem é o profissional ideal para a sua empresa?</h1>
+<p>Responda pensando no que o dia a dia da empresa exige de quem trabalha nela, não no candidato dos sonhos. Se quiser, foque em um cargo ou área. Leva uns 10 minutos e não há resposta certa.</p>
+</section>
+</div>
+</header>
+
+<main class="wrap">
+<div class="prog"><div class="bar2"><i id="progBar"></i></div><span id="progTxt">Etapa 1 de 7</span></div>
+
+<style>
+.step h2{font-size:26px;letter-spacing:-.01em}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fl label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.fl .full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.addrow{display:flex;gap:8px;margin-top:12px}
+.addrow .btn{flex:none}
+.added{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.added span{display:inline-flex;align-items:center;gap:4px;background:var(--accs);border:1px solid var(--acct);border-radius:999px;padding:4px 4px 4px 12px;font-size:14px}
+.added button{width:30px;height:30px;border:0;background:none;cursor:pointer;color:var(--mute);font-size:18px;border-radius:50%}
+.lbl{font-size:14px;color:var(--mute);margin:22px 0 8px;font-weight:500}
+.sep{border:0;border-top:1px solid var(--line);margin:26px 0 4px}
+@media(max-width:620px){.fl{grid-template-columns:minmax(0,1fr)}.card{padding:18px}}
+</style>
+<form id="f" novalidate>
+<section class="step card" data-step="0">
+<h2>A empresa e quem responde</h2>
+<p class="sub">Para o recrutador saber de quem é o olhar e o que a empresa espera de quem entra.</p>
+<div class="fl">
+<label>Seu nome<input data-k="nome" autocomplete="name"></label>
+<label>Seu cargo<input data-k="cargoResp" placeholder="Ex.: Gerente comercial"></label>
+<label>Empresa *<input data-k="empresa" autocomplete="organization"></label>
+<label>Cargo ou área, se quiser focar<input data-k="cargoVaga" placeholder="Deixe em branco para um perfil geral"></label>
+<label class="full">Em uma frase, quem dá certo na sua empresa?<input data-k="missao.titulo" placeholder="Ex.: Gente que resolve, aprende rápido e cuida do cliente"></label>
+<label class="full">O que a empresa espera de quem entra, em um resumo curto<textarea rows="3" data-k="missao.resumo" placeholder="Ex.: Assumir as próprias entregas, trocar com outras áreas e crescer junto com a empresa…"></textarea></label>
+</div>
+</section>
+
+<section class="step card" data-step="1" hidden>
+<h2>DNA e habilidades técnicas</h2>
+<p class="sub">Primeiro o que vale para qualquer pessoa da empresa, depois as habilidades técnicas. A área é opcional: preencha se o perfil for de um time específico.</p>
+<p class="lbl" style="margin-top:0">DNA da empresa: valores e traços. Adicione 2 a 5.</p>
+<div class="chips" id="empSug"></div>
+<div class="addrow"><input id="empIn" placeholder="Ex.: Dono do resultado"><button type="button" class="btn" id="empAdd">Adicionar</button></div>
+<div class="added" id="empList"></div>
+<hr class="sep">
+<p class="lbl">Habilidades técnicas que a empresa valoriza</p>
+<div class="chips" id="habSug"></div>
+<div class="addrow"><input id="habIn" placeholder="Ex.: HubSpot, Python, Google Ads"><button type="button" class="btn" id="habAdd">Adicionar</button></div>
+<div class="added" id="habList"></div>
+<hr class="sep">
+<p class="lbl">Área (opcional)</p>
+<div class="chips" id="areaChips"></div>
+<div class="addrow"><input id="areaIn" placeholder="Não achou? Escreva a área, ex.: Customer Success"><button type="button" class="btn" id="areaAdd">Adicionar área</button></div>
+<p class="lbl">DNA da área: o que só quem trabalha nela entende.</p>
+<div class="chips" id="dnaSug"></div>
+<div class="addrow"><input id="dnaIn" placeholder="Ex.: Cadência e follow-up"><button type="button" class="btn" id="dnaAdd">Adicionar</button></div>
+<div class="added" id="dnaList"></div>
+</section>
+
+<section class="step card" data-step="2" hidden>
+<h2>Contexto da empresa</h2>
+<p class="sub">Respostas curtas já ajudam muito. São elas que dão o tom do parecer.</p>
+<div class="fl">
+<label class="full">O que alguém precisa mostrar nos primeiros 90 dias para dar certo aqui?<textarea rows="3" data-k="ctx.entrega"></textarea></label>
+<label class="full">Pense em quem deu muito certo, ou não deu, na empresa. O que fez a diferença?<textarea rows="3" data-k="ctx.historico"></textarea></label>
+<label class="full">Como é um dia típico de trabalho na empresa?<textarea rows="3" data-k="ctx.dia"></textarea></label>
+</div>
+</section>
+
+<style>
+.blk{border:0;padding:0;margin:0 0 26px}
+.blk legend{font-weight:600;font-size:17px;margin-bottom:10px;display:flex;gap:10px;align-items:baseline}
+.blk legend .n{color:var(--mute);font:500 13px var(--mono)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);cursor:pointer;font-size:15px}
+.opt .pos{flex:none;width:32px;height:32px;border-radius:50%;border:1px dashed var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.on{border-color:var(--acct);background:var(--accs)}
+.opt.on .pos{background:var(--acc);border:0;color:#fff}
+.hint{background:var(--accs);border-radius:12px;padding:12px 16px;font-size:14px;margin:0 0 22px}
+@media(max-width:620px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="step card" data-step="3" hidden>
+<h2>Prioridades de comportamento</h2>
+<p class="sub">Tudo parece importante, mas aqui é preciso escolher. Cada grupo tem uma opção de cada estilo DISC.</p>
+<p class="hint">Clique nas opções em ordem de importância: o primeiro clique é o 1º lugar. Ao escolher três, a última se completa sozinha. Clique de novo para desfazer.</p>
+<div id="rank"></div>
+</section>
+
+<style>
+.sc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.sc:first-child{border-top:0}
+.sc p{margin:0;flex:1 1 260px;font-weight:500}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-width:44px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--field);cursor:pointer;font-size:14px}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.legend{display:flex;justify-content:flex-end;gap:16px;font-size:13px;color:var(--mute);margin:0}
+.ax{padding:16px 0;border-top:1px solid var(--line)}
+.ax p{margin:0 0 10px;font-weight:600}
+.axr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;font-size:14px;color:var(--mute)}
+.axr span:last-child{text-align:right}
+@media(max-width:620px){.axr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.axr .seg{grid-column:1/-1;order:3;justify-content:center}}
+</style>
+<section class="step card" data-step="4" hidden>
+<h2>Como é o ambiente de trabalho</h2>
+<p class="sub">Quanto disso o dia a dia da empresa tem, de verdade? Compare os itens entre si: se tudo for 5, nada se destaca.</p>
+<p class="legend"><span>1 = quase nada</span><span>5 = muito</span></p>
+<div id="scales"></div>
+<h3 style="font-size:18px;margin:26px 0 4px">Ritmo e foco</h3>
+<p class="sub" style="margin-bottom:6px">Os dois eixos do DISC. Escolha o ponto que melhor descreve o trabalho na empresa.</p>
+<div id="axes"></div>
+</section>
+
+<style>
+.cp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.cp:first-child{border-top:0}
+.cp div.t{flex:1 1 240px}.cp b{font-weight:600}.cp small{display:block;color:var(--mute);font-size:13px}
+.cp .bs{font:500 12px var(--mono);color:var(--mute);margin-top:4px}
+.cp .bs i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.cnt{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:0 0 6px}
+.msg{color:var(--warn);font-size:14px;min-height:20px;margin:4px 0 0}
+</style>
+<section class="step card" data-step="5" hidden>
+<h2>Competências</h2>
+<p class="sub">O número ao lado de cada uma é o que o comportamento escolhido já indica, pela mesma regra da plataforma. Ajuste só o que for diferente: até 4 essenciais.</p>
+<p class="cnt" id="cnt"></p>
+<p class="msg" id="compMsg" role="status"></p>
+<div id="comps"></div>
+</section>
+
+<style>
+.rq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.rq:first-child{border-top:0}
+.rq span{flex:1 1 200px;font-weight:500}
+.rq .x{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--mute);cursor:pointer;font-size:18px}
+.empty{color:var(--mute);font-size:14px;padding:10px 0;margin:0}
+</style>
+<section class="step card" data-step="6" hidden>
+<h2>Requisitos técnicos</h2>
+<p class="sub">Conhecimentos, ferramentas ou formações que valem para quem entra. Dê um peso de 1 (bom ter) a 5 (sem isso não dá).</p>
+<div class="chips" id="reqSug"></div>
+<div class="addrow"><input id="reqIn" placeholder="Ex.: Excel avançado"><button type="button" class="btn" id="reqAdd">+ Adicionar</button></div>
+<div id="reqList" style="margin-top:14px"></div>
+</section>
+
+<style>
+.nav{display:flex;align-items:center;gap:10px;margin:16px 0 50px}
+.nav .sp{flex:1;color:var(--warn);font-size:14px}
+</style>
+<div class="nav" id="nav"><button type="button" class="btn" id="back" hidden>Voltar</button><span class="sp" id="err" role="status"></span><button type="submit" class="btn pri" id="next">Continuar</button></div>
+</form>
+
+<style>
+.res{margin-bottom:60px}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-bottom:16px;position:relative;overflow:hidden}
+.sum::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.code{font-family:var(--hd);font-weight:600;font-size:clamp(56px,9vw,88px);line-height:1;letter-spacing:-.03em;margin:6px 0 10px;color:var(--mute)}
+.sum h2{font-size:28px}.sum p{margin:8px 0 0}
+.sum .lbl{margin:0 0 6px}
+.sum ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.sum li{border-left:3px solid var(--warn);padding:4px 0 4px 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.grid h3{font-size:17px}.grid .sub{font-size:13px}
+.box{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:10px}
+.row{margin:0 0 14px}
+.rl{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:6px}
+.num{color:var(--mute);font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.track{position:relative;height:8px;border-radius:9px;background:var(--line)}
+.track .band{position:absolute;top:0;bottom:0;border-radius:9px;opacity:.28}
+.track .pt{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.track i{display:block;height:100%;border-radius:9px}
+.mix{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:0 0 18px}
+.ess{font-size:11px;background:var(--accs);border-radius:999px;padding:1px 8px;margin-left:6px}
+.dots{display:flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acct)}
+.rqo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.rqo:first-child{border-top:0}
+.mt{margin-top:22px}
+.ctx dt{font-size:13px;color:var(--mute);margin-top:10px}.ctx dd{margin:2px 0 0;font-size:14px}
+.qs{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.ok{font-size:14px;color:var(--mute)}
+details{border-top:1px solid var(--line);padding:6px 0}
+details summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 0}
+details pre{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.5 var(--mono);max-height:420px;overflow:auto;white-space:pre-wrap}
+.how{font-size:14px;color:var(--mute);display:grid;gap:8px;margin:0 0 10px}.how p{margin:0}
+.note{font-size:13px;color:var(--mute)}
+.rep{margin-bottom:16px}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}.rh .sub{margin:4px 0 8px}
+.radars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.radars figure{margin:0;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:14px}
+.radars figcaption{font-size:13px;color:var(--mute);margin-bottom:6px}
+.radars svg{display:block;width:100%;height:auto;overflow:visible}
+.radars svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+.lv{font-size:12px;color:var(--mute);margin-left:6px}
+@media(max-width:820px){.radars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.sum,.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="step res" data-step="7" hidden>
+<div class="card sum">
+<div><p class="lbl">Perfil ideal</p><div class="code" id="sumCode"></div><h2 id="sumName"></h2><p id="sumDesc"></p></div>
+<div><p class="lbl">Pontos para alinhar com o cliente</p><ul id="alerts"></ul></div>
+</div>
+<div class="card rep"><div class="rh"><h3>Radar do perfil ideal</h3><p class="sub" id="repMeta"></p></div><div class="radars"><figure><figcaption>DISC · percentual de cada fator, com a faixa ideal de ±7 pontos</figcaption><svg id="radD" role="img" aria-label="Radar DISC do perfil ideal"></svg></figure><figure><figcaption>Competências comportamentais por fator · 0 a 100</figcaption><svg id="radC" role="img" aria-label="Radar das competências do perfil ideal"></svg></figure></div></div>
+<div class="grid">
+<div class="card"><h3>Comportamento ideal (DISC)</h3><p class="sub">Percentual de cada fator, somando 100. A faixa clara é o que a plataforma aceita como aderente (±7 pontos).</p><div id="oDisc"></div></div>
+<div class="card"><h3>Competências exigidas</h3><p class="sub">0 = não importa · 100 = essencial.</p><div id="oComp"></div></div>
+<div class="card"><h3>Quem dá certo, DNA e habilidades</h3><div id="oDna"></div></div>
+<div class="card"><h3>Requisitos técnicos</h3><p class="sub">Peso de 1 a 5.</p><div id="oReq"></div><h3 class="mt">Contexto informado</h3><dl class="ctx" id="oCtx"></dl></div>
+<div class="card" style="grid-column:1/-1"><h3>Perguntas para validar na entrevista</h3><p class="sub">Peça exemplos reais. O DISC indica tendências, quem confirma é a conversa.</p><ol class="qs" id="oQs"></ol></div>
+</div>
+<div class="acts">
+<button type="button" class="btn pri" id="send" hidden>Enviar respostas</button>
+<button type="button" class="btn" id="pdf">Baixar PDF</button>
+<a class="btn" id="mail" hidden style="display:inline-flex;align-items:center;text-decoration:none">Enviar por e-mail</a>
+<button type="button" class="btn" id="cpJson">Copiar JSON da plataforma</button>
+<button type="button" class="btn" id="cpTxt">Copiar resumo</button>
+<button type="button" class="btn" id="edit">Editar respostas</button>
+<button type="button" class="btn" id="reset">Começar de novo</button>
+<span class="ok" id="cpMsg" role="status"></span>
+</div>
+<details><summary>Como os números são calculados</summary><div class="how">
+<p><b>DISC.</b> 55% vem da ordem das prioridades (escolha forçada, como no teste de perfil), 30% das escalas do ambiente, comparadas entre si para não premiar quem marca tudo alto, e 15% dos eixos ritmo e foco. O resultado vira percentual de 8 a 55 por fator e soma 100, na mesma escala do perfil natural dos candidatos.</p>
+<p><b>Competências.</b> A base é a regra do botão “Sugerir pelo comportamento ideal” da plataforma. Essencial sobe para pelo menos 85; secundária fica em no máximo 35.</p>
+<p><b>Nome do perfil.</b> Fator principal mais o segundo quando ele passa de 25% e fica a menos de 15 pontos do primeiro. Se os quatro ficam a menos de 10 pontos entre si, o perfil é adaptável.</p>
+</div></details>
+<details id="jsonBox"><summary>Ver JSON para a plataforma</summary><pre id="jsonOut"></pre></details>
+<p class="note">Na plataforma: Arquitetura do Talento → vaga → Editar perfil ideal. O mesmo perfil pode ser usado em todas as vagas da empresa. Os campos seguem a mesma ordem do editor. Suas respostas ficam salvas neste navegador até você enviar ou começar de novo.</p>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const FK=['D','I','S','C'];
+const F={D:{n:'Dominância',r:'Executor',c:'var(--D)',rgb:[210,84,31]},I:{n:'Influência',r:'Comunicador',c:'var(--I)',rgb:[220,168,18]},S:{n:'Estabilidade',r:'Planejador',c:'var(--S)',rgb:[31,138,91]},C:{n:'Conformidade',r:'Analista',c:'var(--C)',rgb:[47,86,214]}};
+
+const HAB=['Salesforce','UX/UI','Inteligência Artificial','Dados','Power BI','Mídia Paga Performance','SEO','CRM','Excel avançado','SQL','Python','Figma','Google Analytics','Automação de marketing','Gestão de projetos','Inglês fluente'];
+const EMP=['Dono do resultado','Aprende rápido','Fala a verdade','Foco no cliente','Colabora entre áreas','Faz com o que tem'];
+const AREAS={
+'Comercial':{dna:['Cadência e follow-up','Prospecção ativa','Metas mensais','Negociação de preço'],req:['CRM (HubSpot, RD Station ou Pipedrive)','Excel intermediário','Técnicas de negociação','Prospecção B2B']},
+'Atendimento':{dna:['Tempo de resposta','Resolver no primeiro contato','Tom de voz da marca','Registro de chamados'],req:['Ferramenta de helpdesk','Português escrito impecável','WhatsApp Business','Pacote Office']},
+'Operações':{dna:['Cumprimento de SLA','Padronização de processos','Controle de indicadores','Melhoria contínua'],req:['Excel avançado','Indicadores e KPIs','Lean / melhoria contínua','ERP']},
+'Financeiro':{dna:['Fechamento mensal','Prazos fiscais','Controle de custos','Confidencialidade'],req:['Excel avançado','ERP (TOTVS, SAP, Omie)','Conciliação bancária','Legislação fiscal']},
+'Tecnologia':{dna:['Entregas em sprint','Code review','Documentação','Plantão de incidentes'],req:['Linguagem principal da stack','Git','Banco de dados SQL','Cloud (AWS, GCP ou Azure)']},
+'Marketing':{dna:['Calendário de conteúdo','Testes e experimentos','Métricas de campanha','Identidade de marca'],req:['Tráfego pago','Google Analytics','Canva ou Figma','Automação de e-mail']},
+'Mídia':{dna:['Otimização diária de campanhas','Verba e pacing','Leitura de dados','Relatório para cliente'],req:['Google Ads','Meta Ads','GA4 e Looker Studio','Excel intermediário']},
+'Pessoas (RH)':{dna:['Confidencialidade','Clima e engajamento','Ciclo de recrutamento','Relação com gestores'],req:['Legislação trabalhista','Sistema de folha','Recrutamento e seleção','ATS']},
+'Educação':{dna:['Planejamento de aulas','Relação com famílias','Acompanhamento de alunos','Calendário escolar'],req:['Licenciatura na área','Plataformas de ensino','BNCC','Metodologias ativas']},
+'Administrativo':{dna:['Prazos e vencimentos','Organização de documentos','Atendimento interno','Controle de compras'],req:['Pacote Office','Contas a pagar e receber','Gestão de documentos','ERP']},
+'Logística':{dna:['Prazos de entrega','Acuracidade de estoque','Segurança operacional','Trabalho em turnos'],req:['WMS','Controle de estoque','Roteirização','CNH categoria B']}
+};
+
+/* Escolha forçada: cada grupo tem um item de cada fator */
+const RANK=[
+{q:'Diante de um problema inesperado, quem trabalha aqui deve…',o:[['C','Investigar a causa com dados antes de agir'],['D','Decidir rápido e assumir a responsabilidade'],['S','Manter a calma e garantir que a rotina não pare'],['I','Reunir as pessoas certas e alinhar todo mundo']]},
+{q:'O que mais pesa no dia a dia da empresa?',o:[['I','Relacionar-se e comunicar bem'],['S','Ser confiável e constante'],['D','Bater metas e superar desafios'],['C','Entregar com qualidade e precisão']]},
+{q:'Como é o ritmo de trabalho na empresa?',o:[['S','Previsível, com tarefas que se repetem'],['C','Guiado por processos, normas e checagens'],['I','Cheio de conversas, reuniões e contato com gente'],['D','Pressão, prazos curtos e decisões constantes']]},
+{q:'Na relação com gestores e equipe, a pessoa precisa…',o:[['D','Ter autonomia e pouca supervisão'],['C','Seguir padrões e instruções claras'],['I','Trocar ideias e animar o time'],['S','Apoiar os colegas e colaborar']]},
+{q:'O que mais atrapalharia alguém na sua empresa?',o:[['S','Mudar tudo de uma vez, sem preparar o time'],['I','Ser frio ou distante com as pessoas'],['C','Errar dados ou descumprir regras'],['D','Ficar parado esperando ordens']]},
+{q:'Daqui a um ano, quem entrar será elogiado por…',o:[['I','Ter conquistado clientes e colegas'],['D','Ter feito acontecer e trazido resultado'],['C','Ter organizado e melhorado os processos'],['S','Ter sido o pilar em quem todos confiam']]}
+];
+
+const SCALES=[
+['Autonomia para decidir e assumir riscos','D'],
+['Pressão por metas e prazos curtos','D'],
+['Contato com clientes, público ou outras áreas','I'],
+['Necessidade de convencer, negociar ou apresentar','I'],
+['Rotina estável e tarefas recorrentes','S'],
+['Apoio próximo aos colegas e ao time','S'],
+['Exigência de precisão, normas ou conformidade','C'],
+['Análise de dados, documentos ou relatórios','C']
+];
+const AXES=[
+{n:'Ritmo',a:'Ponderado: pensa antes e age com cautela',b:'Ágil: decide e age rápido'},
+{n:'Foco',a:'Tarefas: processos, números e entregas',b:'Pessoas: relações, conversas e clima'}
+];
+
+/* Competências: pesos da regra "Sugerir pelo comportamento ideal" da plataforma, na ordem do editor */
+const COMP=[
+{n:'Tomada de decisão',d:'Escolher um caminho e assumir, mesmo sem todas as informações',w:{D:60,I:20,S:0,C:20}},
+{n:'Liderança e iniciativa',d:'Puxar a frente sem esperar ser mandado',w:{D:70,I:30,S:0,C:0}},
+{n:'Foco em resultado',d:'Perseguir metas e números',w:{D:70,I:10,S:0,C:20}},
+{n:'Adaptação a mudanças',d:'Mudar de rota rápido quando o cenário muda',w:{D:50,I:50,S:0,C:0}},
+{n:'Comunicação e influência',d:'Convencer, apresentar, negociar',w:{D:20,I:70,S:10,C:0}},
+{n:'Entusiasmo e engajamento',d:'Animar o time e o cliente',w:{D:20,I:80,S:0,C:0}},
+{n:'Relacionamento',d:'Construir e manter vínculos',w:{D:0,I:40,S:60,C:0}},
+{n:'Escuta e empatia',d:'Entender o outro antes de responder',w:{D:0,I:30,S:70,C:0}},
+{n:'Constância e disciplina',d:'Manter o ritmo e cumprir a rotina',w:{D:0,I:0,S:60,C:40}},
+{n:'Organização e método',d:'Ter processo, ordem e controle',w:{D:0,I:0,S:40,C:60}},
+{n:'Análise e precisão',d:'Checar dados e evitar erros',w:{D:20,I:0,S:0,C:80}},
+{n:'Planejamento estratégico',d:'Pensar à frente e priorizar',w:{D:40,I:0,S:0,C:60}}
+];
+const GRP=['D','D','D','I','I','I','S','S','S','C','C','C'];
+const SHORT=['Decisão','Liderança','Resultado','Adaptação','Comunicação','Entusiasmo','Relação','Escuta','Constância','Organização','Análise','Planejamento'];
+const domOf=c=>GRP[COMP.indexOf(c)];
+const intD=p=>p>=35?'alta':p>=20?'moderada':'baixa';
+const lvC=v=>v>=85?'essencial':v>=70?'alta':v>=45?'média':'baixa';
+
+/* Nomes de perfil do teste DISC da Escol.ai */
+const NAMES={D:'Desbravador',I:'Inspirador',S:'Apoiador',C:'Especialista',DI:'Líder mobilizador',DS:'Realizador persistente',DC:'Estrategista',ID:'Persuasor',IS:'Agregador',IC:'Comunicador técnico',SD:'Executor confiável',SI:'Conselheiro',SC:'Especialista metódico',CD:'Solucionador analítico',CI:'Consultor',CS:'Guardião da qualidade',EQ:'Perfil adaptável'};
+const MAIN={D:'O perfil pede quem decide rápido, assume desafios e puxa resultado. Rende com autonomia, metas claras e espaço para agir.',I:'O perfil pede quem se relaciona com facilidade, convence e engaja pessoas. Rende com contato, variedade e reconhecimento.',S:'O perfil pede quem é constante, paciente e confiável. Rende com rotina previsível, time próximo e mudanças bem explicadas.',C:'O perfil pede quem é preciso, metódico e atento a regras. Rende com processos claros e tempo para checar o trabalho.',EQ:'O perfil pede um pouco de cada estilo, sem um fator dominante. Pode ser uma empresa que valoriza versatilidade, ou sinal de que o perfil ainda não está bem definido.'};
+const SEC={D:'Também pede iniciativa e senso de urgência.',I:'Também pede boa comunicação e trato com pessoas.',S:'Também pede constância e paciência com a rotina.',C:'Também pede rigor e atenção aos detalhes.'};
+const QS={D:['Conte uma decisão importante que você tomou sem ter todas as informações. O que aconteceu depois?','Qual meta difícil você bateu e o que fez de diferente para chegar lá?'],I:['Conte como você convenceu alguém que discordava de você.','Fale de uma vez em que você engajou um grupo desanimado. O que funcionou?'],S:['Conte sobre uma rotina que você sustentou por muito tempo. Como manteve a qualidade?','Como você reagiu da última vez que tudo mudou de uma vez no trabalho?'],C:['Conte um erro que você evitou porque checou algo que ninguém pediu.','Como você decide que um trabalho está bom o bastante para entregar?']};
+
+const mt=location.hash.match(/vaga-(\d+)/);
+const VAGA=mt?mt[1]:'';
+if(VAGA)$('#vagaTag').textContent='Vaga #'+VAGA;
+const KEY='perfil-ideal-'+(VAGA||'338');
+const blank=()=>({step:0,nome:'',cargoResp:'',empresa:'',cargoVaga:'',missao:{titulo:'',resumo:''},dnaEmp:[],hab:[],areasExtra:[],area:'',dna:[],ctx:{entrega:'',historico:'',dia:''},rank:RANK.map(()=>[]),scale:SCALES.map(()=>0),axis:[0,0],comp:Object.fromEntries(COMP.map(c=>[c.n,'base'])),req:[]});
+let st=blank();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.rank)&&s.rank.length===RANK.length){st=Object.assign(blank(),s);st.missao=Object.assign({titulo:'',resumo:''},s.missao);if(!Array.isArray(st.axis))st.axis=[0,0];if(!Array.isArray(st.hab))st.hab=[];if(!Array.isArray(st.areasExtra))st.areasExtra=[];if(st.area&&!AREAS[st.area]&&!st.areasExtra.includes(st.area))st.areasExtra.push(st.area);Object.keys(st.comp).forEach(k=>{if(st.comp[k]==='imp')st.comp[k]='base'});COMP.forEach(c=>{if(!st.comp[c.n])st.comp[c.n]='base'})}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const getK=k=>k.split('.').reduce((o,p)=>o[p],st);
+const setK=(k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((o,q)=>o[q],st)[l]=v};
+
+function bindInputs(){$$('[data-k]').forEach(el=>{el.value=getK(el.dataset.k)||''})}
+$$('[data-k]').forEach(el=>el.addEventListener('input',()=>{setK(el.dataset.k,el.value);save();if(el.dataset.k==='area'){rArea();rReqSug()}}));
+
+/* listas de tags */
+function tagList(listKey,sugEl,inEl,addEl,outEl,sugFn){
+ const r=()=>{const L=st[listKey];$(sugEl).innerHTML=sugFn().filter(x=>!L.includes(x)).map(s=>`<button type="button" class="chip" data-s="${esc(s)}">+ ${esc(s)}</button>`).join('');
+  $(outEl).innerHTML=L.map((d,i)=>`<span>${esc(d)}<button type="button" data-rm="${i}" aria-label="Remover ${esc(d)}">×</button></span>`).join('')};
+ const add=v=>{v=v.trim();if(v&&!st[listKey].includes(v)){st[listKey].push(v);save()}r()};
+ $(sugEl).addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)add(b.dataset.s)});
+ $(addEl).addEventListener('click',()=>{add($(inEl).value);$(inEl).value=''});
+ $(inEl).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add(e.target.value);e.target.value=''}});
+ $(outEl).addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;st[listKey].splice(+b.dataset.rm,1);save();r()});
+ return r;
+}
+const rEmp=tagList('dnaEmp','#empSug','#empIn','#empAdd','#empList',()=>EMP);
+const rHab=tagList('hab','#habSug','#habIn','#habAdd','#habList',()=>HAB);
+const rDna=tagList('dna','#dnaSug','#dnaIn','#dnaAdd','#dnaList',()=>AREAS[st.area]?.dna||[]);
+function rArea(){
+ const chip=a=>`<button type="button" class="chip${st.area===a?' on':''}" data-a="${esc(a)}" aria-pressed="${st.area===a}">${esc(a)}</button>`;
+ $('#areaChips').innerHTML=Object.keys(AREAS).map(chip).join('')+st.areasExtra.map((a,i)=>`<span class="cw">${chip(a)}<button type="button" class="rmx" data-ra="${i}" aria-label="Remover ${esc(a)}">×</button></span>`).join('');rDna()}
+$('#areaChips').addEventListener('click',e=>{const r=e.target.closest('[data-ra]');
+ if(r){const a=st.areasExtra.splice(+r.dataset.ra,1)[0];if(st.area===a)st.area='';save();rArea();rReqSug();return}
+ const b=e.target.closest('[data-a]');if(!b)return;st.area=st.area===b.dataset.a?'':b.dataset.a;save();rArea();rReqSug()});
+function addArea(v){v=v.trim();if(!v)return;const all=[...Object.keys(AREAS),...st.areasExtra];const hit=all.find(a=>a.toLowerCase()===v.toLowerCase());
+ if(hit)st.area=hit;else{st.areasExtra.push(v);st.area=v}save();rArea();rReqSug()}
+$('#areaAdd').addEventListener('click',()=>{addArea($('#areaIn').value);$('#areaIn').value=''});
+$('#areaIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addArea(e.target.value);e.target.value=''}});
+
+/* ranking */
+function rRank(){
+ $('#rank').innerHTML=RANK.map((b,i)=>`<fieldset class="blk"><legend><span class="n">${i+1}/${RANK.length}</span>${esc(b.q)}</legend><div class="opts">${b.o.map(([f,t])=>{const p=st.rank[i].indexOf(f);return `<button type="button" class="opt${p>-1?' on':''}" data-b="${i}" data-f="${f}" aria-pressed="${p>-1}"><span class="pos">${p>-1?(p+1)+'º':''}</span><span>${esc(t)}</span></button>`}).join('')}</div></fieldset>`).join('');
+}
+$('#rank').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.b,f=b.dataset.f,r=st.rank[i],p=r.indexOf(f);
+ if(p>-1)r.splice(p);else{r.push(f);if(r.length===3)r.push(RANK[i].o.map(o=>o[0]).find(x=>!r.includes(x)))}
+ save();rRank()});
+
+/* escalas e eixos */
+const seg5=(attr,i,cur)=>[1,2,3,4,5].map(v=>`<button type="button" ${attr}="${i}" data-v="${v}" class="${cur===v?'on':''}" aria-pressed="${cur===v}">${v}</button>`).join('');
+function rScales(){
+ $('#scales').innerHTML=SCALES.map((s,i)=>`<div class="sc"><p>${esc(s[0])}</p><div class="seg">${seg5('data-sc',i,st.scale[i])}</div></div>`).join('');
+ $('#axes').innerHTML=AXES.map((a,i)=>`<div class="ax"><p>${a.n}</p><div class="axr"><span>${esc(a.a)}</span><div class="seg">${seg5('data-ax',i,st.axis[i])}</div><span>${esc(a.b)}</span></div></div>`).join('');
+}
+$('#scales').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;st.scale[+b.dataset.sc]=+b.dataset.v;save();rScales()});
+$('#axes').addEventListener('click',e=>{const b=e.target.closest('[data-ax]');if(!b)return;st.axis[+b.dataset.ax]=+b.dataset.v;save();rScales()});
+
+/* cálculo DISC */
+function calc(){
+ const done=st.rank.filter(r=>r.length===4),n=done.length;
+ const rk={D:0,I:0,S:0,C:0};done.forEach(r=>r.forEach((f,j)=>rk[f]+=3-j));
+ const sAvg={};FK.forEach(f=>{const v=SCALES.map((s,i)=>s[1]===f?(st.scale[i]||3):null).filter(x=>x!==null);sAvg[f]=v.reduce((a,b)=>a+b,0)/v.length});
+ const sMean=FK.reduce((a,f)=>a+sAvg[f],0)/4;
+ const a=((st.axis[0]||3)-3)/2,b=((st.axis[1]||3)-3)/2;
+ const ax={D:(a-b)/2,I:(a+b)/2,S:(b-a)/2,C:(-a-b)/2};
+ const rD={},sD={},raw={};
+ FK.forEach(f=>{rD[f]=n?(rk[f]-1.5*n)/(1.5*n):0;sD[f]=clamp((sAvg[f]-sMean)/2,-1,1);raw[f]=clamp(25+26*(.55*rD[f]+.30*sD[f]+.15*ax[f]),8,55)});
+ const tot=FK.reduce((s,f)=>s+raw[f],0),pct={};
+ const ex=FK.map(f=>({f,v:raw[f]/tot*100}));ex.forEach(o=>pct[o.f]=Math.floor(o.v));
+ let rem=100-FK.reduce((s,f)=>s+pct[f],0);[...ex].sort((x,y)=>(y.v%1)-(x.v%1)).forEach(o=>{if(rem>0){pct[o.f]++;rem--}});
+ return{pct,rD,sD,a,b};
+}
+const baseComp=pct=>{const lv={};FK.forEach(f=>lv[f]=Math.min(1,2.5*pct[f]/100));return Object.fromEntries(COMP.map(c=>[c.n,Math.round(Math.min(100,FK.reduce((s,f)=>s+lv[f]*c.w[f],0)))]))};
+const adjComp=(m,v)=>m==='ess'?Math.max(85,v):m==='sec'?Math.min(35,v):v;
+function profile(pct){
+ const ord=[...FK].sort((x,y)=>pct[y]-pct[x]);
+ if(pct[ord[0]]-pct[ord[3]]<10)return{code:'EQ',ord};
+ const two=pct[ord[1]]>=25&&pct[ord[0]]-pct[ord[1]]<15;
+ return{code:two?ord[0]+ord[1]:ord[0],ord};
+}
+
+/* competências */
+const CL={ess:'Essencial',base:'Pelo perfil',sec:'Secundária'};
+const cnt=()=>Object.values(st.comp).filter(x=>x==='ess').length;
+function rComp(){
+ const base=baseComp(calc().pct);
+ $('#cnt').innerHTML=`<span>Essenciais: <b>${cnt()}</b>/4</span>`;
+ $('#comps').innerHTML=COMP.map((k,i)=>{const m=st.comp[k.n],v=adjComp(m,base[k.n]),f=domOf(k);
+  return `<div class="cp"><div class="t"><b>${esc(k.n)}</b><small>${esc(k.d)}</small><div class="bs"><i style="background:${F[f].c}"></i>pelo comportamento ${base[k.n]}${v!==base[k.n]?` → ${v}`:''}</div></div><div class="seg" style="flex:none">${['ess','base','sec'].map(x=>`<button type="button" data-c="${i}" data-v="${x}" class="${m===x?'on':''}" aria-pressed="${m===x}">${CL[x]}</button>`).join('')}</div></div>`}).join('');
+}
+$('#comps').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const n=COMP[+b.dataset.c].n,v=b.dataset.v;
+ if(v==='ess'&&st.comp[n]!=='ess'&&cnt()>=4){$('#compMsg').textContent='Já são 4 essenciais. Troque uma delas antes de marcar outra.';return}
+ $('#compMsg').textContent='';st.comp[n]=v;save();rComp()});
+
+/* requisitos */
+function rReqSug(){
+ const sug=[...new Set([...st.hab,...(AREAS[st.area]?.req||[])])].filter(x=>!st.req.some(r=>r.n===x));
+ $('#reqSug').innerHTML=sug.map(s=>`<button type="button" class="chip" data-s="${esc(s)}">+ ${esc(s)}</button>`).join('');
+}
+function rReq(){
+ $('#reqList').innerHTML=st.req.length?st.req.map((r,i)=>`<div class="rq"><span>${esc(r.n)}</span><div class="seg">${[1,2,3,4,5].map(v=>`<button type="button" data-rp="${i}" data-v="${v}" class="${r.p===v?'on':''}" aria-label="Peso ${v}">${v}</button>`).join('')}</div><button type="button" class="x" data-rx="${i}" aria-label="Remover ${esc(r.n)}">×</button></div>`).join(''):'<p class="empty">Nenhum requisito ainda. Use as sugestões ou escreva o seu.</p>';
+ rReqSug();
+}
+function addReq(v){v=v.trim();if(v&&!st.req.some(r=>r.n===v)){st.req.push({n:v,p:3});save()}rReq()}
+$('#reqSug').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)addReq(b.dataset.s)});
+$('#reqAdd').addEventListener('click',()=>{addReq($('#reqIn').value);$('#reqIn').value=''});
+$('#reqIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addReq(e.target.value);e.target.value=''}});
+$('#reqList').addEventListener('click',e=>{const p=e.target.closest('[data-rp]'),x=e.target.closest('[data-rx]');
+ if(p){st.req[+p.dataset.rp].p=+p.dataset.v}else if(x){st.req.splice(+x.dataset.rx,1)}else return;save();rReq()});
+
+/* parecer */
+function alerts(c,pct,base){
+ const al=[],p=pct;
+ const ord=[...FK].sort((x,y)=>p[y]-p[x]);
+ if(p[ord[0]]-p[ord[3]]<10)al.push('Perfil comprimido: os quatro fatores ficaram próximos. Costuma indicar que o perfil ainda não está bem definido. Vale uma conversa para priorizar.');
+ if(p.D>=30&&p.S>=30)al.push('Pede iniciativa forte e também rotina estável, que ficam em lados opostos do DISC. Alinhe quanto espaço real a pessoa terá para mudar as coisas.');
+ if(p.I>=30&&p.C>=30)al.push('Pede muita interação com pessoas e rigor com detalhes, que ficam em lados opostos do DISC. Perfis assim são raros: defina qual dos dois não pode faltar.');
+ FK.forEach(f=>{if(Math.abs(c.rD[f]-c.sD[f])>=1.1)al.push(`Em ${F[f].n}, as prioridades e a descrição do ambiente não batem: ${c.rD[f]>c.sD[f]?'as prioridades pedem mais do que o ambiente mostra':'o ambiente exige mais do que as prioridades indicam'}.`)});
+ const rit=(c.rD.D+c.rD.I)-(c.rD.S+c.rD.C),foc=(c.rD.I+c.rD.S)-(c.rD.D+c.rD.C);
+ if(c.a*rit<-.4)al.push(`O ritmo marcado (${c.a>0?'ágil':'ponderado'}) contradiz as prioridades, que apontam para um ritmo ${rit>0?'ágil':'ponderado'}.`);
+ if(c.b*foc<-.4)al.push(`O foco marcado (${c.b>0?'pessoas':'tarefas'}) contradiz as prioridades, que apontam para foco em ${foc>0?'pessoas':'tarefas'}.`);
+ COMP.forEach(k=>{if(st.comp[k.n]==='ess'&&base[k.n]<40)al.push(`“${k.n}” foi marcada como essencial, mas o comportamento descrito pede pouco disso (${base[k.n]}). Confirme se é mesmo crítica.`)});
+ if(!st.missao.titulo.trim())al.push('A frase sobre quem dá certo na empresa não foi preenchida. Ela aparece no topo do perfil na plataforma.');
+ if(st.dnaEmp.length<2)al.push('DNA da empresa com menos de 2 itens. Ele ajuda a diferenciar candidatos com o mesmo perfil DISC.');
+ if(st.area.trim()&&st.dna.length<3)al.push('DNA da área com menos de 3 itens. Ele ajuda a diferenciar candidatos da mesma área.');
+ if(!st.hab.length)al.push('Nenhuma habilidade técnica informada. Elas ajudam a filtrar candidatos antes do DISC.');
+ if(!st.req.length)al.push('Nenhum requisito técnico informado. Na plataforma, a parte técnica pesa 45% do match.');
+ return al;
+}
+let last=null;
+function build(){
+ const c=calc(),pct=c.pct,base=baseComp(pct),pr=profile(pct);
+ const comp=Object.fromEntries(COMP.map(k=>[k.n,adjComp(st.comp[k.n],base[k.n])]));
+ return{escopo:st.cargoVaga.trim()?'cargo':'empresa',vaga:VAGA||null,cargo:st.cargoVaga,empresa:st.empresa,respondente:{nome:st.nome,cargo:st.cargoResp},
+  missao:{titulo:st.missao.titulo,resumo:st.missao.resumo},
+  dna_empresa:st.dnaEmp,habilidades_tecnicas:st.hab,area:{nome:st.area,dna:st.dna},
+  disc:{D:pct.D,I:pct.I,S:pct.S,C:pct.C},
+  disc_faixa_ideal:Object.fromEntries(FK.map(f=>[f,[Math.max(0,pct[f]-7),Math.min(100,pct[f]+7)]])),
+  perfil:{codigo:pr.code==='EQ'?'DISC':pr.code,nome:NAMES[pr.code]},
+  competencias:comp,
+  competencias_essenciais:COMP.filter(k=>st.comp[k.n]==='ess').map(k=>k.n),
+  competencias_secundarias:COMP.filter(k=>st.comp[k.n]==='sec').map(k=>k.n),
+  requisitos_tecnicos:st.req.map(q=>({nome:q.n,peso:q.p})),
+  contexto:st.ctx,alertas:alerts(c,pct,base),respondido_em:new Date().toISOString(),
+  _pr:pr};
+}
+const descOf=pr=>pr.code==='EQ'?MAIN.EQ:MAIN[pr.code[0]]+(pr.code[1]?' '+SEC[pr.code[1]]:'');
+const qsOf=pr=>pr.code==='EQ'?[QS.D[0],QS.I[0],QS.S[0],QS.C[0]]:[...QS[pr.code[0]],...(pr.code[1]?[QS[pr.code[1]][0]]:[])];
+const outJson=o=>{const {_pr,...r}=o;return JSON.stringify(r,null,2)};
+
+function rResult(){
+ const o=build();last=o;const pr=o._pr;
+ $('#sumCode').innerHTML=pr.code==='EQ'?'<span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">DISC</span>':pr.code.split('').map(f=>`<span style="color:${F[f].c}">${f}</span>`).join('<span>/</span>');
+ $('#sumName').textContent=o.perfil.nome;
+ $('#sumDesc').textContent=descOf(pr);
+ $('#alerts').innerHTML=o.alertas.length?o.alertas.map(a=>`<li>${esc(a)}</li>`).join(''):'<li style="border-color:var(--S)">Respostas consistentes. Nada que precise ser alinhado antes da triagem.</li>';
+ $('#oDisc').innerHTML=`<div class="mix">${FK.map(f=>`<i style="width:${o.disc[f]}%;background:${F[f].c}" title="${f} ${o.disc[f]}%"></i>`).join('')}</div>`+FK.map(f=>{const [lo,hi]=o.disc_faixa_ideal[f];return `<div class="row"><div class="rl"><span>${f} · ${F[f].n} <span class="num">${F[f].r}</span></span><span class="num">${o.disc[f]}% · faixa ${lo}–${hi} · ${intD(o.disc[f])}</span></div><div class="track"><div class="band" style="left:${lo}%;width:${hi-lo}%;background:${F[f].c}"></div><div class="pt" style="left:${o.disc[f]}%;background:${F[f].c}"></div></div></div>`}).join('')
+  +`<div class="rl" style="border-top:1px solid var(--line);padding-top:10px;margin:4px 0 0"><b>Total</b><b class="num">${FK.reduce((a,f)=>a+o.disc[f],0)}</b></div>`;
+ $('#oComp').innerHTML=COMP.map(k=>{const v=o.competencias[k.n];return `<div class="row"><div class="rl"><span>${esc(k.n)}${st.comp[k.n]==='ess'?'<span class="ess">essencial</span>':''}</span><span class="num">${v} · ${lvC(v)}</span></div><div class="track"><i style="width:${v}%;background:${F[domOf(k)].c}"></i></div></div>`}).join('');
+ const tags=L=>L.length?`<div class="added" style="margin:0 0 6px">${L.map(d=>`<span style="padding:4px 12px">${esc(d)}</span>`).join('')}</div>`:'<p class="empty">Não informado.</p>';
+ $('#oDna').innerHTML=`<p class="lbl" style="margin-top:12px">Quem dá certo${o.cargo?' · '+esc(o.cargo):''}</p><div class="box"><b>${esc(o.missao.titulo)||'<span class="num">Não informado</span>'}</b>${o.missao.resumo?`<div style="font-size:14px;margin-top:4px">${esc(o.missao.resumo)}</div>`:''}</div><p class="lbl">DNA da empresa</p>${tags(o.dna_empresa)}<p class="lbl">Habilidades técnicas</p>${tags(o.habilidades_tecnicas)}${o.area.nome||o.area.dna.length?`<p class="lbl">DNA da área · ${esc(o.area.nome)||'sem nome'}</p>${tags(o.area.dna)}`:''}`;
+ $('#oReq').innerHTML=st.req.length?[...st.req].sort((a,b)=>b.p-a.p).map(q=>`<div class="rqo"><span>${esc(q.n)}</span><span class="dots" aria-label="Peso ${q.p}">${[1,2,3,4,5].map(v=>`<i class="${v<=q.p?'on':''}"></i>`).join('')}</span></div>`).join(''):'<p class="empty">Nenhum requisito informado.</p>';
+ const cx=[['Primeiros 90 dias',st.ctx.entrega],['Quem deu certo ou não',st.ctx.historico],['Dia típico',st.ctx.dia]].filter(x=>x[1].trim());
+ $('#oCtx').innerHTML=cx.length?cx.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join(''):'<dd class="empty">Sem contexto informado.</dd>';
+ $('#oQs').innerHTML=qsOf(pr).map(q=>`<li>${esc(q)}</li>`).join('');
+ $('#jsonOut').textContent=outJson(o);
+ $('#repMeta').textContent=[o.empresa,o.cargo||'perfil geral',new Date().toLocaleDateString('pt-BR'),o.respondente.nome?'respondido por '+o.respondente.nome:''].filter(Boolean).join(' · ');
+ drawRadars();
+ if(CONFIG.email){const sub=`Perfil ideal · ${last.empresa||''}`,body=summary();$('#mail').href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body.slice(0,1800))}`}
+ sent=false;$('#send').disabled=false;$('#send').textContent='Enviar respostas';
+}
+
+function summary(){const o=last;return[
+ `Perfil ideal · ${o.empresa||'Empresa'}${o.cargo?' · '+o.cargo:' · perfil geral'}`,
+ o.missao.titulo?`Quem dá certo: ${o.missao.titulo}${o.missao.resumo?' — '+o.missao.resumo:''}`:'',
+ `DNA da empresa: ${o.dna_empresa.join(', ')||'-'}`,
+ `Habilidades técnicas: ${o.habilidades_tecnicas.join(', ')||'-'}`,
+ `Área: ${o.area.nome||'-'}${o.area.dna.length?' ('+o.area.dna.join(', ')+')':''}`,
+ `DISC: ${FK.map(f=>`${f} ${o.disc[f]}% (${intD(o.disc[f])})`).join(' · ')}`,
+ `Perfil: ${o.perfil.codigo} · ${o.perfil.nome}`,
+ `Competências: ${COMP.map(k=>`${k.n} ${o.competencias[k.n]}`).join(' · ')}`,
+ `Requisitos técnicos: ${o.requisitos_tecnicos.map(q=>`${q.nome} (peso ${q.peso})`).join(', ')||'-'}`,
+ o.alertas.length?'Pontos para alinhar:\n- '+o.alertas.join('\n- '):''].filter(Boolean).join('\n')}
+
+
+/* radares */
+const ANG={D:-135,I:-45,S:45,C:135};
+const CANG=GRP.map((g,i)=>ANG[g]+((i%3)-1)*30);
+const pt=(cx,cy,r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+const poly=P=>P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')+'Z';
+function radarD(svg,o){
+ const W=svg.parentElement.clientWidth-28||320,H=Math.round(W*(W<460?1:.86)),cx=W/2,cy=H/2,R=Math.min(W,H)/2-(W<460?38:46),MX=60,sc=v=>R*Math.min(v,MX)/MX;
+ let g='';
+ [15,30,45,60].forEach(v=>{g+=`<path d="${poly(FK.map(f=>pt(cx,cy,sc(v),ANG[f])))}" fill="none" stroke="var(--line)"/><text x="${cx+3}" y="${(cy-sc(v)*.707+4).toFixed(1)}" font-size="10" opacity=".55">${v}%</text>`});
+ FK.forEach(f=>{const e=pt(cx,cy,R,ANG[f]);g+=`<line x1="${cx}" y1="${cy}" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="var(--line)"/>`});
+ const hi=FK.map(f=>pt(cx,cy,sc(o.disc_faixa_ideal[f][1]),ANG[f])),lo=FK.map(f=>pt(cx,cy,sc(o.disc_faixa_ideal[f][0]),ANG[f]));
+ g+=`<path d="${poly(hi)}${poly(lo)}" fill="#6d5edd" fill-opacity=".16" fill-rule="evenodd" stroke="#6d5edd" stroke-opacity=".45" stroke-dasharray="4 4"/>`;
+ const P=FK.map(f=>pt(cx,cy,sc(o.disc[f]),ANG[f]));
+ g+=`<path d="${poly(P)}" fill="url(#rgD)" fill-opacity=".35" stroke="#4d2fe0" stroke-width="2.5" stroke-linejoin="round"/>`;
+ FK.forEach((f,i)=>{const p=P[i],l=pt(cx,cy,R+24,ANG[f]),anc=l[0]<cx?'end':'start';
+  g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6" fill="${F[f].c}" stroke="var(--field)" stroke-width="2"/>`;
+  g+=`<text x="${l[0].toFixed(1)}" y="${(l[1]-6).toFixed(1)}" text-anchor="${anc}" font-size="15" font-weight="700" style="fill:${F[f].c}">${f} ${o.disc[f]}%</text><text x="${l[0].toFixed(1)}" y="${(l[1]+10).toFixed(1)}" text-anchor="${anc}" font-size="11" opacity=".7">${F[f].n}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<defs><linearGradient id="rgD" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c83e4d"/><stop offset=".5" stop-color="#6d5edd"/><stop offset="1" stop-color="#4d2fe0"/></linearGradient></defs>`+g;
+}
+function radarC(svg,o){
+ const W=svg.parentElement.clientWidth-28||320,narrow=W<460,H=Math.round(W*(narrow?.9:.86)),cx=W/2,cy=H/2,R=narrow?W/2-82:Math.min(W,H)/2-64,sc=v=>R*v/100;
+ let g='';
+ FK.forEach(f=>{const a0=ANG[f]-45,a1=ANG[f]+45,p0=pt(cx,cy,R,a0),p1=pt(cx,cy,R,a1);g+=`<path d="M${cx} ${cy}L${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R} ${R} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}Z" fill="${F[f].c}" fill-opacity=".09"/>`;
+  const q=pt(cx,cy,R*.5,ANG[f]);g+=`<text x="${q[0].toFixed(1)}" y="${(q[1]+5).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="700" opacity=".35" style="fill:${F[f].c}">${f}</text>`});
+ [25,50,75,100].forEach(v=>{g+=`<circle cx="${cx}" cy="${cy}" r="${sc(v).toFixed(1)}" fill="none" stroke="var(--line)"/>`});
+ CANG.forEach(a=>{const e=pt(cx,cy,R,a);g+=`<line x1="${cx}" y1="${cy}" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="var(--line)"/>`});
+ const P=COMP.map((k,i)=>pt(cx,cy,sc(o.competencias[k.n]),CANG[i]));
+ g+=`<path d="${poly(P)}" fill="#4d2fe0" fill-opacity=".22" stroke="#4d2fe0" stroke-width="2.2" stroke-linejoin="round"/>`;
+ COMP.forEach((k,i)=>{const p=P[i],v=o.competencias[k.n],l=pt(cx,cy,R+10,CANG[i]),c=Math.cos(CANG[i]*Math.PI/180),anc=c<-.2?'end':c>.2?'start':'middle';
+  const lines=narrow?[SHORT[i]]:k.n.replace(' e ',' e\n').split('\n');const dy=Math.sin(CANG[i]*Math.PI/180)>.3?10:Math.sin(CANG[i]*Math.PI/180)<-.3?-((lines.length)*12):-6;
+  g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${o.competencias_essenciais.includes(k.n)?5.5:4}" fill="${F[GRP[i]].c}"/>`;
+  g+=`<text x="${l[0].toFixed(1)}" y="${(l[1]+dy).toFixed(1)}" text-anchor="${anc}" font-size="${narrow?10:11}">${lines.map((t,j)=>`<tspan x="${l[0].toFixed(1)}" dy="${j?12:0}">${esc(t)}${j===lines.length-1?` <tspan font-weight="700">${v}</tspan>`:''}</tspan>`).join('')}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+function drawRadars(){if(!last)return;radarD($('#radD'),last);radarC($('#radC'),last)}
+const radRO=new ResizeObserver(()=>{if(st.step===7)drawRadars()});radRO.observe($('.radars'));
+
+/* PDF */
+function makePdf(o,jsPDF){
+ const doc=new jsPDF({unit:'mm',format:'a4'});
+ const W=210,M=16,CW=W-2*M;let y=20;
+ const ACC=[77,47,224],INK=[19,19,19],MUT=[100,100,96],LINE=[218,218,210],RED=[200,62,77];
+ const ensure=h=>{if(y+h>280){doc.addPage();y=20}};
+ const font=(sz,s,c)=>{doc.setFont('helvetica',s||'normal');doc.setFontSize(sz);doc.setTextColor(...(c||INK))};
+ const head=t=>{ensure(18);y+=5;font(12,'bold');doc.text(t,M,y);y+=2.5;doc.setDrawColor(...LINE);doc.setLineWidth(.3);doc.line(M,y,W-M,y);y+=6.5};
+ const para=(s,sz,st2,c)=>{font(sz||10,st2,c);doc.splitTextToSize(String(s),CW).forEach(l=>{ensure(5);doc.text(l,M,y);y+=(sz||10)*.46})};
+ const bar=(label,val,color,right,band)=>{ensure(10);font(9.5);doc.text(label,M,y);font(9.5,'normal',MUT);doc.text(right,W-M,y,{align:'right'});y+=2.3;
+  doc.setFillColor(233,233,228);doc.roundedRect(M,y,CW,2.2,1.1,1.1,'F');
+  if(band){doc.setFillColor(...color.map(v=>Math.round(v+(255-v)*.7)));doc.rect(M+CW*band[0]/100,y,CW*(band[1]-band[0])/100,2.2,'F');doc.setFillColor(...color);doc.circle(M+CW*val/100,y+1.1,1.8,'F')}
+  else if(val>0){doc.setFillColor(...color);doc.roundedRect(M,y,Math.max(2.2,CW*val/100),2.2,1.1,1.1,'F')}y+=7.2};
+ const gr=[[200,62,77],[225,194,167],[109,94,221],[77,47,224]];for(let i=0;i<60;i++){const t=i/59,k=Math.min(2,Math.floor(t*3)),u=t*3-k;doc.setFillColor(...gr[k].map((v,j)=>Math.round(v+(gr[k+1][j]-v)*u)));doc.rect(i*W/60,0,W/60+.2,3,'F')}
+ font(8.5,'bold',ACC);doc.text('ESCOL.AI · RELATÓRIO DE PERFIL IDEAL',M,y-4);y+=7;
+ font(21,'bold');doc.text(doc.splitTextToSize(o.empresa||'Perfil ideal',CW)[0],M,y);y+=7.5;
+ font(10,'normal',MUT);doc.text([o.cargo||'Perfil geral da empresa',o.vaga?`Vaga #${o.vaga}`:''].filter(Boolean).join(' · '),M,y);y+=5;
+ const who=[o.respondente.nome,o.respondente.cargo].filter(Boolean).join(', ');
+ doc.text(`${who?'Respondido por '+who+' · ':''}${new Date().toLocaleDateString('pt-BR')}`,M,y);y+=8;
+ const L=62;font(10);const dl=doc.splitTextToSize(descOf(o._pr),CW-L-8);const bh=Math.max(32,14+dl.length*4.6);
+ doc.setFillColor(242,240,252);doc.roundedRect(M,y,CW,bh,2,2,'F');
+ font(8.5,'normal',MUT);doc.text('Perfil ideal',M+6,y+7);
+ let x=M+6;font(28,'bold');const code=o._pr.code==='EQ'?'DISC':o._pr.code;code.split('').forEach((f,i)=>{if(i&&o._pr.code!=='EQ'){doc.setTextColor(...MUT);doc.text('/',x,y+19);x+=doc.getTextWidth('/')+.8}doc.setTextColor(...F[f].rgb);doc.text(f,x,y+19);x+=doc.getTextWidth(f)+.8});
+ font(11.5,'bold');doc.text(doc.splitTextToSize(o.perfil.nome,L-8),M+6,y+27);
+ font(8.5,'normal',MUT);doc.text('Como é esse perfil',M+L,y+7);font(10);doc.text(dl,M+L,y+13);
+ y+=bh+4;
+ ensure(78);head('Radar do perfil ideal');
+ {const top=y,R=27,cy=top+R+8;
+  const dr=(cx,pts,fill,stroke,w)=>{const d=pts.slice(1).map((p,i)=>[p[0]-pts[i][0],p[1]-pts[i][1]]);if(fill)doc.setFillColor(...fill);doc.setDrawColor(...stroke);doc.setLineWidth(w||.25);doc.lines(d,pts[0][0],pts[0][1],[1,1],fill?'FD':'S',true)};
+  const cxA=M+CW*.25,cxB=M+CW*.75,scA=v=>R*Math.min(v,60)/60;
+  [15,30,45,60].forEach(v=>dr(cxA,FK.map(f=>pt(cxA,cy,scA(v),ANG[f])),null,LINE));
+  FK.forEach(f=>{const e=pt(cxA,cy,R,ANG[f]);doc.setDrawColor(...LINE);doc.line(cxA,cy,e[0],e[1])});
+  dr(cxA,FK.map(f=>pt(cxA,cy,scA(o.disc_faixa_ideal[f][1]),ANG[f])),[232,229,250],[190,184,240]);
+  dr(cxA,FK.map(f=>pt(cxA,cy,scA(o.disc[f]),ANG[f])),[205,198,246],ACC,.6);
+  FK.forEach(f=>{const p=pt(cxA,cy,scA(o.disc[f]),ANG[f]),l=pt(cxA,cy,R+6,ANG[f]);doc.setFillColor(...F[f].rgb);doc.circle(p[0],p[1],1.3,'F');font(9,'bold',F[f].rgb);doc.text(`${f} ${o.disc[f]}%`,l[0],l[1],{align:l[0]<cxA?'right':'left'})});
+  [25,50,75,100].forEach(v=>{doc.setDrawColor(...LINE);doc.circle(cxB,cy,R*v/100,'S')});
+  CANG.forEach(a=>{const e=pt(cxB,cy,R,a);doc.line(cxB,cy,e[0],e[1])});
+  dr(cxB,COMP.map((k,i)=>pt(cxB,cy,R*o.competencias[k.n]/100,CANG[i])),[214,209,248],ACC,.6);
+  COMP.forEach((k,i)=>{const l=pt(cxB,cy,R+3,CANG[i]),c=Math.cos(CANG[i]*Math.PI/180);font(6.5,'normal',INK);doc.text(`${k.n} ${o.competencias[k.n]}`,l[0],l[1]+(Math.sin(CANG[i]*Math.PI/180)>.3?2:0),{align:c<-.2?'right':c>.2?'left':'center'})});
+  font(8,'normal',MUT);doc.text('DISC (%), faixa ideal ±7',cxA,cy+R+12,{align:'center'});doc.text('Competências por fator (0 a 100)',cxB,cy+R+12,{align:'center'});
+  y=cy+R+18}
+ if(o.missao.titulo||o.missao.resumo){head('Quem dá certo na empresa');if(o.missao.titulo)para(o.missao.titulo,10.5,'bold');if(o.missao.resumo)para(o.missao.resumo,10);y+=1}
+ head('Comportamento ideal (DISC)');
+ let sx=M;FK.forEach(f=>{const w=CW*o.disc[f]/100;doc.setFillColor(...F[f].rgb);doc.rect(sx,y,w,4,'F');sx+=w});y+=10;
+ FK.forEach(f=>{const b=o.disc_faixa_ideal[f];bar(`${f} · ${F[f].n} (${F[f].r})`,o.disc[f],F[f].rgb,`${o.disc[f]}% · faixa ${b[0]}–${b[1]} · ${intD(o.disc[f])}`,b)});
+ head('Competências exigidas');
+ font(8.5,'normal',MUT);doc.text('0 = não importa · 100 = essencial',M,y);y+=6;
+ COMP.forEach(k=>bar(k.n+(o.competencias_essenciais.includes(k.n)?'  (essencial)':''),o.competencias[k.n],F[domOf(k)].rgb,`${o.competencias[k.n]} · ${lvC(o.competencias[k.n])}`));
+ head('DNA e habilidades técnicas');
+ para('DNA da empresa: '+(o.dna_empresa.join(' · ')||'não informado'),10);y+=1;
+ para('Habilidades técnicas: '+(o.habilidades_tecnicas.join(' · ')||'não informado'),10);y+=1;
+ para((o.area.nome||'Área não informada')+': '+(o.area.dna.join(' · ')||'nenhum item'),10);y+=2;
+ head('Requisitos técnicos');
+ if(!o.requisitos_tecnicos.length)para('Nenhum requisito informado.',10,'normal',MUT);
+ [...o.requisitos_tecnicos].sort((a,b)=>b.peso-a.peso).forEach(q=>{const ls=doc.splitTextToSize(q.nome,CW-40);ensure(ls.length*4.6+3);font(10);doc.text(ls,M,y);
+  for(let i=1;i<=5;i++){doc.setFillColor(...(i<=q.peso?ACC:LINE));doc.circle(W-M-36+i*5,y-1.2,1.5,'F')}font(8.5,'normal',MUT);doc.text(`${q.peso}/5`,W-M,y,{align:'right'});y+=ls.length*4.6+2.5});
+ const cx=[['Primeiros 90 dias',o.contexto.entrega],['Quem deu certo ou não',o.contexto.historico],['Dia típico',o.contexto.dia]].filter(c=>String(c[1]||'').trim());
+ if(cx.length){head('Contexto informado');cx.forEach(([k,v])=>{ensure(10);font(8.5,'bold',MUT);doc.text(k,M,y);y+=4.5;para(v,10);y+=2.5})}
+ head('Pontos para alinhar com o cliente');
+ if(!o.alertas.length)para('Respostas consistentes. Nada que precise ser alinhado antes da triagem.',10);
+ o.alertas.forEach(a=>{font(10);const ls=doc.splitTextToSize(a,CW-6);ensure(ls.length*4.6+2);doc.setFillColor(...RED);doc.rect(M,y-3.4,1,ls.length*4.6,'F');doc.text(ls,M+5,y);y+=ls.length*4.6+3});
+ head('Perguntas para validar na entrevista');
+ qsOf(o._pr).forEach((q,i)=>{para(`${i+1}. ${q}`,10);y+=1.5});
+ const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);font(8,'normal',MUT);doc.text(`Escol.ai · Perfil ideal · ${o.empresa||''}`,M,290);doc.text(`${i}/${n}`,W-M,290,{align:'right'})}
+ return doc;
+}
+
+async function copy(t){try{await navigator.clipboard.writeText(t);$('#cpMsg').textContent='Copiado.'}catch(e){$('#jsonBox').open=true;$('#cpMsg').textContent='O navegador bloqueou a cópia. Selecione o JSON abaixo e copie.'}}
+/* Envio das respostas: preencha para receber as respostas */
+const CONFIG={
+ webhook:'https://script.google.com/macros/s/AKfycbxD37Q-stkEES5Hx9-6Bcv-LEM2a9IwylIIE7FPEwcAfmWO-PpbT3z24r5yFifejdA-/exec',  // URL do Apps Script (planilha Google) que recebe as respostas
+ email:''     // e-mail que recebe o resumo pelo botão "Enviar por e-mail"
+};
+if(CONFIG.webhook)$('#send').hidden=false;
+if(CONFIG.email)$('#mail').hidden=false;
+const fileName=()=>`Perfil ideal ${(last.empresa||'empresa').replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||'empresa'}.pdf`;
+$('#pdf').addEventListener('click',()=>{
+ if(!last)return;
+ if(!window.jspdf){$('#cpMsg').textContent='O gerador de PDF não carregou. Verifique a conexão e recarregue a página.';return}
+ try{makePdf(last,window.jspdf.jsPDF).save(fileName());$('#cpMsg').textContent='PDF baixado.'}catch(e){$('#cpMsg').textContent='Não foi possível montar o PDF.'}
+});
+let sent=false;
+$('#send').addEventListener('click',async e=>{
+ if(!last||sent)return;e.target.disabled=true;$('#cpMsg').textContent='Enviando…';
+ try{await fetch(CONFIG.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:outJson(last)});sent=true;$('#cpMsg').textContent='Respostas enviadas. Obrigado!';e.target.textContent='Enviado'}
+ catch(err){e.target.disabled=false;$('#cpMsg').textContent='Não foi possível enviar. Verifique a conexão e tente de novo, ou baixe o PDF.'}
+});
+$('#cpJson').addEventListener('click',()=>copy(outJson(last)));
+$('#cpTxt').addEventListener('click',()=>copy(summary()));
+$('#edit').addEventListener('click',()=>go(0));
+let armed=false;
+$('#reset').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='Clique de novo para apagar tudo';setTimeout(()=>{armed=false;e.target.textContent='Começar de novo'},4000);return}
+ armed=false;e.target.textContent='Começar de novo';st=blank();save();bindInputs();renderAll();go(0)});
+
+/* navegação */
+function check(i){
+ if(i===0&&!st.empresa.trim())return'Informe o nome da empresa.';
+ if(i===3){const k=st.rank.findIndex(r=>r.length<4);if(k>-1)return`Ordene todas as opções do grupo ${k+1}.`}
+ if(i===4){const k=st.scale.findIndex(v=>!v);if(k>-1)return`Falta responder: “${SCALES[k][0]}”.`;const a=st.axis.findIndex(v=>!v);if(a>-1)return`Falta marcar o eixo ${AXES[a].n.toLowerCase()}.`}
+ return'';
+}
+function go(i,quiet){
+ st.step=i;save();
+ $$('.step').forEach(s=>s.hidden=+s.dataset.step!==i);
+ $('#progBar').style.width=(i>=7?100:(i+1)/7*100)+'%';
+ $('#progTxt').textContent=i>=7?'Parecer pronto':`Etapa ${i+1} de 7`;
+ $('#back').hidden=i===0;$('#nav').hidden=i===7;
+ $('#next').textContent=i===6?'Gerar parecer':'Continuar';
+ $('#err').textContent='';$('#cpMsg').textContent='';
+ if(i===5)rComp();
+ if(i===6)rReq();
+ if(i===7)rResult();
+ if(!quiet)$('.prog').scrollIntoView({block:'start',behavior:'smooth'});
+}
+$('#f').addEventListener('submit',e=>{e.preventDefault();const m=check(st.step);if(m){$('#err').textContent=m;return}go(st.step+1)});
+$('#back').addEventListener('click',()=>go(Math.max(0,st.step-1)));
+
+function renderAll(){rEmp();rHab();rArea();rRank();rScales();rComp();rReq()}
+bindInputs();renderAll();
+st.step=Math.min(Math.max(+st.step||0,0),7);
+go(st.step,true);
+}
+</script>
+</body>
+</html>
