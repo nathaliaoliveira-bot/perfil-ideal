@@ -552,7 +552,7 @@ function story(o){
  const cult=[];
  if(o.missao.titulo)cult.push(`Quem dá certo aqui é “${e(o.missao.titulo.replace(/[.\s]+$/,''))}”`);
  if(o.dna_empresa.length)cult.push(`${cult.length?'e o DNA da empresa valoriza':'O DNA da empresa valoriza'} ${lst(o.dna_empresa.map(x=>e(x.toLowerCase())))}`);
- const tec=[...new Set([...o.habilidades_tecnicas,...o.requisitos_tecnicos.filter(r=>r.peso>=4).map(r=>r.nome)])];
+ const nk=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),seen=new Set(),tec=[...o.habilidades_tecnicas,...o.requisitos_tecnicos.filter(r=>r.peso>=4).map(r=>r.nome)].filter(x=>!seen.has(nk(x))&&seen.add(nk(x)));
  let t=cult.length?cult.join(', ')+'.':'';
  if(tec.length)t+=`${t?' ':''}No técnico, conta a favor dominar ${lst(tec.map(e))}.`;
  if(t)P.push(t);
@@ -565,7 +565,7 @@ const outJson=o=>{const {_pr,_c,...r}=o;return JSON.stringify({...r,texto_perfil
 function rResult(){
  const o=build();last=o;const pr=o._pr;
  $('#sumName').textContent=`Perfil ${o.perfil.nome} · ${o.perfil.codigo.split('').join('/')}`;
- $('#repTitle').textContent=(o.empresa?o.empresa+' · ':'')+'quem é o profissional ideal';
+ $('#repTitle').textContent=o.empresa||'Perfil ideal';
  $('#story').innerHTML=story(o).map(t=>`<p>${t}</p>`).join('');
  $('#alerts').innerHTML=o.alertas.length?o.alertas.map(a=>`<li>${esc(a)}</li>`).join(''):'<li class="okk">Respostas consistentes. Nada que precise ser alinhado antes da triagem.</li>';
  $('#oComp').innerHTML=FK.map(f=>`<div><div class="cgh"><i style="background:${F[f].c}"></i>${f} · ${F[f].n}</div>`+COMP.filter(k=>domOf(k)===f).map(k=>{const v=o.competencias[k.n];return `<div class="row"><div class="rl"><span>${esc(k.n)}${st.comp[k.n]==='ess'?'<span class="ess">essencial</span>':''}</span><span class="num">${v} · ${lvC(v)}</span></div><div class="track"><i style="width:${v}%;background:${F[domOf(k)].c}"></i></div></div>`}).join('')+'</div>').join('');
