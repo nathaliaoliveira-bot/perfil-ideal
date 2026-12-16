@@ -963,6 +963,7 @@ async function mediaFor(){
  try{const c=document.createElement('canvas');c.width=640;c.height=8;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,640,0);[[0,'#c83e4d'],[.42,'#e1c2a7'],[.74,'#6d5edd'],[1,'#4d2fe0']].forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,640,8);m.grad=c.toDataURL('image/png').split(',')[1]}catch(e){}
  try{m.radar=await radarPng(last)}catch(e){}
  try{if(window.jspdf)m.pdf=(await buildPdf(last,'dark')).output('datauristring').split(',')[1]}catch(e){}
+ try{if(window.jspdf)m.pdf_claro=(await buildPdf(last,'light')).output('datauristring').split(',')[1]}catch(e){}
  return m;
 }
 async function sendNow(){
