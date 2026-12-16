@@ -264,6 +264,11 @@ details pre{background:var(--field);border:1px solid var(--line);border-radius:1
 .kpi .track{background:#2b2b30}.kpi .track .band{opacity:.45}.kpi .track .pt{border-color:#131313}
 .kpi .kf{font-size:12px;color:#a4a49b;margin-top:10px}
 .wide{grid-column:1/-1}
+.qdc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:12px;align-items:start}
+.qdc-t p{margin:0 0 12px;font-size:16px;line-height:1.65}.qdc-t p:last-child{margin:0}
+.qdc-r{background:var(--field);border:1px solid var(--line);border-left:3px solid #6d5edd;border-radius:12px;padding:14px 16px}
+.qdc-r .lbl{margin:0 0 6px}.qdc-r q{display:block;font-size:15px;font-weight:600;quotes:"“" "”"}.qdc-r p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.qdc{grid-template-columns:minmax(0,1fr)}}
 .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
 .cgh{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin:8px 0 10px}
 .cgh i{width:10px;height:10px;border-radius:50%}
@@ -295,8 +300,9 @@ details pre{background:var(--field);border:1px solid var(--line);border-radius:1
 <div class="card rep"><div class="rh"><h3>Radar do perfil ideal</h3><p class="sub">Faixa tracejada: ±7 pontos aceitos como aderentes na plataforma.</p></div><div class="radars"><figure><figcaption>DISC · percentual de cada fator</figcaption><svg id="radD" role="img" aria-label="Radar DISC do perfil ideal"></svg></figure><figure><figcaption>Competências comportamentais por fator · 0 a 100</figcaption><svg id="radC" role="img" aria-label="Radar das competências do perfil ideal"></svg></figure></div></div>
 <div class="grid">
 <div class="card wide"><div class="rh"><h3>Competências exigidas</h3><p class="sub">0 = não importa · 100 = essencial · agrupadas pelo fator DISC que as sustenta.</p></div><div class="cg" id="oComp"></div></div>
+<div class="card wide"><h3>Quem dá certo na empresa</h3><div class="qdc"><div class="qdc-t" id="oCult"></div><div class="qdc-r" id="oResp"></div></div></div>
 <div class="card wide"><h3>Pontos para alinhar melhor</h3><p class="sub">O que ainda falta entender sobre o perfil ideal.</p><ul class="alerts" id="alerts"></ul></div>
-<div class="card"><h3>Quem dá certo, DNA e habilidades</h3><div id="oDna"></div></div>
+<div class="card"><h3>DNA e habilidades</h3><div id="oDna"></div></div>
 <div class="card"><h3>Requisitos técnicos</h3><p class="sub">Peso de 1 a 5.</p><div id="oReq"></div><h3 class="mt">Contexto informado</h3><dl class="ctx" id="oCtx"></dl></div>
 <div class="card wide"><h3>Perguntas para validar na entrevista</h3><p class="sub">Peça exemplos reais. O DISC indica tendências, quem confirma é a conversa.</p><ol class="qs" id="oQs"></ol></div>
 </div>
@@ -561,9 +567,27 @@ function story(o){
  if(t)P.push(t);
  return P;
 }
+const BEH={D:'toma a frente, decide sem esperar e transforma metas em entregas',I:'puxa conversa, convence e cria conexão com clientes e colegas',S:'sustenta a rotina com constância e é alguém em quem o time confia',C:'cuida dos detalhes, segue processos e entrega com qualidade'};
+const MOT={D:'autonomia e desafios',I:'reconhecimento e contato com pessoas',S:'estabilidade e um time próximo',C:'clareza de processos e tempo para fazer bem feito'};
+function cultura(o){
+ const pr=o._pr,c=o._c,e=esc,P=[],tit=(o.missao.titulo||'').trim().replace(/[.\s]+$/,''),emp=o.empresa?`a empresa <b>${e(o.empresa)}</b>`:'a empresa';
+ const ab=tit?`Quando ${emp} diz que aqui dá certo “${e(tit.charAt(0).toLowerCase()+tit.slice(1))}”, o perfil que melhor traduz isso é o <b>${e(o.perfil.nome)}</b>`:`Para ${emp}, o perfil que melhor traduz quem dá certo é o <b>${e(o.perfil.nome)}</b>`;
+ if(pr.code==='EQ')P.push(`${ab}: alguém versátil, que se adapta ao que cada momento pede e transita entre estilos sem perder o rumo.`);
+ else{const m=pr.code[0],s2=pr.code[1];P.push(`${ab}: alguém que ${BEH[m]}${s2?` e que também ${BEH[s2]}`:''}.`)}
+ const rit=c.a>.25?'ágil':c.a<-.25?'mais ponderado':'equilibrado',fo=c.b>.25?'com foco nas pessoas':c.b<-.25?'com foco nas tarefas':'equilibrando tarefas e pessoas';
+ const mot=pr.code==='EQ'?'variedade e novos contextos':MOT[pr.code[0]]+(pr.code[1]?', além de '+MOT[pr.code[1]]:'');
+ P.push(`É uma pessoa que se engaja com ${mot}, rende melhor num ritmo ${rit}, ${fo}, e que encontra aqui espaço para usar o que tem de mais forte.`);
+ const dna=o.dna_empresa.map(x=>e(x.toLowerCase())),ad=o.area.dna.map(x=>e(x.toLowerCase()));
+ let t='';
+ if(dna.length)t=`Na prática, é quem vive o DNA da empresa: ${lst(dna)}.`;
+ if(o.area.nome&&ad.length)t+=`${t?' ':''}Na área ${e(o.area.nome)}, isso aparece em ${lst(ad)}.`;
+ if(t)P.push(t);
+ return P;
+}
 const descOf=pr=>pr.code==='EQ'?MAIN.EQ:MAIN[pr.code[0]]+(pr.code[1]?' '+SEC[pr.code[1]]:'');
 const qsOf=pr=>pr.code==='EQ'?[QS.D[0],QS.I[0],QS.S[0],QS.C[0]]:[...QS[pr.code[0]],...(pr.code[1]?[QS[pr.code[1]][0]]:[])];
-const outJson=o=>{const {_pr,_c,...r}=o;return JSON.stringify({...r,texto_perfil:story(o).join(' ').replace(/<[^>]+>/g,'')},null,2)};
+const plainTxt=a=>a.join(' ').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+const outJson=o=>{const {_pr,_c,...r}=o;return JSON.stringify({...r,texto_perfil:plainTxt(story(o)),texto_cultura:plainTxt(cultura(o))},null,2)};
 
 function rResult(){
  const o=build();last=o;const pr=o._pr;
@@ -573,7 +597,9 @@ function rResult(){
  $('#alerts').innerHTML=o.alertas.length?o.alertas.map(a=>`<li>${esc(a)}</li>`).join(''):'<li class="okk">Nada pendente: as respostas estão completas e consistentes entre si.</li>';
  $('#oComp').innerHTML=FK.map(f=>`<div><div class="cgh"><i style="background:${F[f].c}"></i>${f} · ${F[f].n}</div>`+COMP.filter(k=>domOf(k)===f).map(k=>{const v=o.competencias[k.n];return `<div class="row"><div class="rl"><span>${esc(k.n)}${st.comp[k.n]==='ess'?'<span class="ess">essencial</span>':''}</span><span class="num">${v} · ${lvC(v)}</span></div><div class="track"><i style="width:${v}%;background:${F[domOf(k)].c}"></i></div></div>`}).join('')+'</div>').join('');
  const tags=L=>L.length?`<div class="added" style="margin:0 0 6px">${L.map(d=>`<span style="padding:4px 12px">${esc(d)}</span>`).join('')}</div>`:'<p class="empty">Não informado.</p>';
- $('#oDna').innerHTML=`<p class="lbl" style="margin-top:12px">Quem dá certo${o.cargo?' · '+esc(o.cargo):''}</p><div class="box"><b>${esc(o.missao.titulo)||'<span class="num">Não informado</span>'}</b>${o.missao.resumo?`<div style="font-size:14px;margin-top:4px">${esc(o.missao.resumo)}</div>`:''}</div><p class="lbl">DNA da empresa</p>${tags(o.dna_empresa)}<p class="lbl">Habilidades técnicas</p>${tags(o.habilidades_tecnicas)}${o.area.nome||o.area.dna.length?`<p class="lbl">DNA da área · ${esc(o.area.nome)||'sem nome'}</p>${tags(o.area.dna)}`:''}`;
+ $('#oCult').innerHTML=cultura(o).map(t=>`<p>${t}</p>`).join('');
+ $('#oResp').innerHTML=`<p class="lbl">O que foi respondido</p>${o.missao.titulo?`<q>${esc(o.missao.titulo)}</q>`:'<p class="empty" style="margin:0">A frase sobre quem dá certo ficou em branco.</p>'}${o.missao.resumo?`<p><b>O que a empresa espera:</b> ${esc(o.missao.resumo)}</p>`:''}`;
+ $('#oDna').innerHTML=`<p class="lbl" style="margin-top:12px">DNA da empresa</p>${tags(o.dna_empresa)}<p class="lbl">Habilidades técnicas</p>${tags(o.habilidades_tecnicas)}${o.area.nome||o.area.dna.length?`<p class="lbl">DNA da área · ${esc(o.area.nome)||'sem nome'}</p>${tags(o.area.dna)}`:''}`;
  $('#oReq').innerHTML=st.req.length?[...st.req].sort((a,b)=>b.p-a.p).map(q=>`<div class="rqo"><span>${esc(q.n)}</span><span class="dots" aria-label="Peso ${q.p}">${[1,2,3,4,5].map(v=>`<i class="${v<=q.p?'on':''}"></i>`).join('')}</span></div>`).join(''):'<p class="empty">Nenhum requisito informado.</p>';
  const cx=[['Primeiros 90 dias',st.ctx.entrega],['Quem deu certo ou não',st.ctx.historico],['Dia típico',st.ctx.dia]].filter(x=>x[1].trim());
  $('#oCtx').innerHTML=cx.length?cx.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join(''):'<dd class="empty">Sem contexto informado.</dd>';
@@ -586,7 +612,8 @@ function rResult(){
 
 function summary(){const o=last;return[
  `Perfil ideal · ${o.empresa||'Empresa'}${o.cargo?' · '+o.cargo:' · perfil geral'}`,
- o.missao.titulo?`Quem dá certo: ${o.missao.titulo}${o.missao.resumo?' — '+o.missao.resumo:''}`:'',
+ `Quem dá certo na empresa: ${plainTxt(cultura(o))}`,
+ o.missao.titulo?`Resposta original: ${o.missao.titulo}${o.missao.resumo?' — '+o.missao.resumo:''}`:'',
  `DNA da empresa: ${o.dna_empresa.join(', ')||'-'}`,
  `Habilidades técnicas: ${o.habilidades_tecnicas.join(', ')||'-'}`,
  `Área: ${o.area.nome||'-'}${o.area.dna.length?' ('+o.area.dna.join(', ')+')':''}`,
@@ -678,7 +705,7 @@ function makePdf(o,jsPDF){
   COMP.forEach((k,i)=>{const l=pt(cxB,cy,R+3,CANG[i]),c=Math.cos(CANG[i]*Math.PI/180);font(6.5,'normal',INK);doc.text(`${k.n} ${o.competencias[k.n]}`,l[0],l[1]+(Math.sin(CANG[i]*Math.PI/180)>.3?2:0),{align:c<-.2?'right':c>.2?'left':'center'})});
   font(8,'normal',MUT);doc.text('DISC (%), faixa ideal ±7',cxA,cy+R+12,{align:'center'});doc.text('Competências por fator (0 a 100)',cxB,cy+R+12,{align:'center'});
   y=cy+R+18}
- if(o.missao.titulo||o.missao.resumo){head('Quem dá certo na empresa');if(o.missao.titulo)para(o.missao.titulo,10.5,'bold');if(o.missao.resumo)para(o.missao.resumo,10);y+=1}
+ head('Quem dá certo na empresa');cultura(o).forEach(t=>{para(plainTxt([t]),10);y+=1.5});if(o.missao.titulo||o.missao.resumo){y+=1;font(8.5,'bold',MUT);ensure(6);doc.text('O QUE FOI RESPONDIDO',M,y);y+=4.5;if(o.missao.titulo)para('“'+o.missao.titulo+'”',10,'italic');if(o.missao.resumo)para('O que a empresa espera: '+o.missao.resumo,10)}y+=1;
  head('Comportamento ideal (DISC)');
  let sx=M;FK.forEach(f=>{const w=CW*o.disc[f]/100;doc.setFillColor(...F[f].rgb);doc.rect(sx,y,w,4,'F');sx+=w});y+=10;
  FK.forEach(f=>{const b=o.disc_faixa_ideal[f];bar(`${f} · ${F[f].n} (${F[f].r})`,o.disc[f],F[f].rgb,`${o.disc[f]}% · faixa ${b[0]}–${b[1]} · ${intD(o.disc[f])}`,b)});
