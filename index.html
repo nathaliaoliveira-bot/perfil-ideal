@@ -113,6 +113,16 @@ main.app-enter{animation-delay:.08s}
 .pdfcap .rh-main{grid-template-columns:none}
 .pdfcap h2,.pdfcap h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#eaeadf!important;-webkit-text-fill-color:currentColor!important}
 .pdfcap *{animation:none!important;transition:none!important}
+.pdfcap.light{color-scheme:light;background:#ffffff;color:#131313}
+.pdfcap.light h2,.pdfcap.light h3{color:#131313!important}
+.pdfcap.light .rhero{background:#f7f7f1;color:#131313;border-color:#d2d2c4}
+.pdfcap.light .rh-top,.pdfcap.light .rh-meta,.pdfcap.light .rh-lbl{color:#5a5a55}
+.pdfcap.light .rh-story p,.pdfcap.light .rh-desc{color:#2a2a28}
+.pdfcap.light .rh-story b{color:#131313}
+.pdft{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px}
+.pdft span{padding:0 8px 0 10px;color:var(--mute);font-size:13px}
+.pdft button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);cursor:pointer;font-weight:600;transition:background-color .2s,color .2s}
+.pdft button.on{background:var(--accs);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -421,7 +431,7 @@ details pre{background:var(--field);border:1px solid var(--line);border-radius:1
 <div class="fbtns"><button type="button" class="btn pri big" id="send">Salvar e enviar</button><button type="button" class="btn big" id="edit">Editar e revisar</button></div>
 <p class="ok" id="cpMsg" role="status"></p>
 </div>
-<div class="acts"><button type="button" class="btn" id="pdf">Baixar PDF</button><a class="btn" id="mail" hidden style="display:inline-flex;align-items:center;text-decoration:none">Enviar por e-mail</a><button type="button" class="btn" id="cpTxt">Copiar resumo</button></div>
+<div class="acts"><button type="button" class="btn" id="pdf">Baixar PDF</button><div class="pdft" role="group" aria-label="Cor do PDF"><span>Cor</span><button type="button" data-pt="dark" class="on" aria-pressed="true">Escuro</button><button type="button" data-pt="light" aria-pressed="false">Claro</button></div><button type="button" class="btn" id="cpTxt">Copiar resumo</button><a class="btn" id="mail" hidden style="display:inline-flex;align-items:center;text-decoration:none">Enviar por e-mail</a></div>
 <details><summary>Como os números são calculados</summary><div class="how">
 <p><b>DISC.</b> 55% vem da ordem das prioridades (escolha forçada, como no teste de perfil), 30% das escalas do ambiente, comparadas entre si para não premiar quem marca tudo alto, e 15% dos eixos ritmo e foco. O resultado vira percentual de 8 a 55 por fator e soma 100, na mesma escala do perfil natural dos candidatos.</p>
 <p><b>Competências.</b> A base é a regra do botão “Sugerir pelo comportamento ideal” da plataforma. Essencial sobe para pelo menos 85; secundária fica em no máximo 35.</p>
@@ -842,57 +852,68 @@ function makePdf(o,jsPDF){
 /* PDF visual: o mesmo relatório da tela, página a página */
 let h2cP=null;
 const loadH2C=()=>window.html2canvas?Promise.resolve():(h2cP=h2cP||new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)}));
-const SVGMAP={'var(--line)':'#2b2b30','var(--ink)':'#eaeadf','var(--field)':'#0e0e0f','var(--mute)':'#a4a49b','var(--card)':'#1b1b1d','var(--D)':'#c83e4d','var(--I)':'#e0a23a','var(--S)':'#2e9e73','var(--C)':'#6d5edd','var(--acc)':'#4d2fe0','var(--acct)':'#9a8ff3'};
-function svgAsImg(sv,pad){
+const PDFT={dark:{bg:[15,18,18],hex:'#0f1212',foot:[120,120,114],map:{'var(--line)':'#2b2b30','var(--ink)':'#eaeadf','var(--field)':'#0e0e0f','var(--mute)':'#a4a49b','var(--card)':'#1b1b1d','var(--acct)':'#9a8ff3'}},
+ light:{bg:[255,255,255],hex:'#ffffff',foot:[110,110,104],map:{'var(--line)':'#d2d2c4','var(--ink)':'#131313','var(--field)':'#ffffff','var(--mute)':'#5a5a55','var(--card)':'#f7f7f1','var(--acct)':'#4d2fe0'}}};
+const SVGBASE={'var(--D)':'#c83e4d','var(--I)':'#e0a23a','var(--S)':'#2e9e73','var(--C)':'#6d5edd','var(--acc)':'#4d2fe0'};
+let pdfTheme='dark';
+function darkLogo(im){try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#131313';x.fillRect(0,0,c.width,c.height);return c.toDataURL('image/png')}catch(e){return null}}
+function svgAsImg(sv,pad,th){
  const r=sv.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height),c=sv.cloneNode(true);
  c.setAttribute('xmlns','http://www.w3.org/2000/svg');
  let vb=(c.getAttribute('viewBox')||`0 0 ${w} ${h}`).split(/[\s,]+/).map(Number),W=w,H=h;
  if(pad){const kx=vb[2]/w;vb=[vb[0]-pad*kx,vb[1]-pad*kx*.3,vb[2]+2*pad*kx,vb[3]+.6*pad*kx];W=w+2*pad;H=h+.6*pad;c.setAttribute('viewBox',vb.join(' '))}
  c.setAttribute('width',W);c.setAttribute('height',H);c.removeAttribute('class');c.removeAttribute('style');
- let t=new XMLSerializer().serializeToString(c);for(const[k,v] of Object.entries(SVGMAP))t=t.split(k).join(v);
- t=t.replace(/(<svg[^>]*>)/,'$1<style>text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#eaeadf}</style>');
+ let t=new XMLSerializer().serializeToString(c);for(const[k,v] of Object.entries({...SVGBASE,...th.map}))t=t.split(k).join(v);
+ t=t.replace(/(<svg[^>]*>)/,`$1<style>text{font-family:Inter,Arial,Helvetica,sans-serif;fill:${th.map['var(--ink)']}}</style>`);
  const im=new Image();im.decoding='sync';im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t);
  const cs=getComputedStyle(sv);
  im.style.cssText=pad?`display:block;width:${W}px;height:${H}px;margin:${-.3*pad}px ${-pad}px ${-.3*pad}px`:`position:${cs.position};inset:0;width:${w}px;height:${h}px;pointer-events:none`;
  sv.replaceWith(im);return im.decode().catch(()=>{});
 }
-async function makePdfVisual(o,jsPDF){
+async function makePdfVisual(o,jsPDF,theme){
  await loadH2C();
- const src=$('.step.res'),box=document.createElement('div');box.className='pdfcap';
+ const th=PDFT[theme]||PDFT.dark,src=$('.step.res'),box=document.createElement('div');box.className='pdfcap '+(theme==='light'?'light':'dark');
  const sec=document.createElement('section');sec.className='res';box.appendChild(sec);
  ['.rhero','.card.rep','.grid'].forEach(q=>sec.appendChild($(q).cloneNode(true)));
  $$('[id]',box).forEach(e=>{if(!(e instanceof SVGElement))e.removeAttribute('id')});
- const q=x=>box.querySelector(x),nm=q('.rh-name');if(nm&&o.perfil){nm.classList.remove('rh-name');nm.style.cssText='position:relative;font-family:var(--hd);font-size:18px;font-weight:600;margin:0';nm.innerHTML=`<span style="color:#e2707e">Perfil ${esc(o.perfil.nome)}</span> <span style="color:#8f80f2">· ${esc(o.perfil.codigo.split('').join('/'))}</span>`}
+ const q=x=>box.querySelector(x),nm=q('.rh-name');if(nm&&o.perfil){nm.classList.remove('rh-name');nm.style.cssText='position:relative;font-family:var(--hd);font-size:18px;font-weight:600;margin:0';nm.innerHTML=`<span style="color:${theme==='light'?'#c83e4d':'#e2707e'}">Perfil ${esc(o.perfil.nome)}</span> <span style="color:${theme==='light'?'#4d2fe0':'#8f80f2'}">· ${esc(o.perfil.codigo.split('').join('/'))}</span>`}
+ if(theme==='light'){const lg=box.querySelector('.rhero .logo'),live=$('.rhero .logo');const d=live&&darkLogo(live);if(lg&&d)lg.src=d}
  document.body.appendChild(box);
  try{
   const [sD,sC]=$$('.radars svg',box);if(sD)radarD(sD,o);if(sC)radarC(sC,o);
-  const waits=[];$$('.radars svg',box).forEach(v=>waits.push(svgAsImg(v,60)));
+  const waits=[];$$('.radars svg',box).forEach(v=>waits.push(svgAsImg(v,60,th)));
   await Promise.all(waits);if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   const SC=2,B0=window.scrollY,B=box.getBoundingClientRect(),rows=[];
   const add=(t,b)=>{const r=rows.find(x=>Math.abs(x.t-t)<4);if(r){r.b=Math.max(r.b,b)}else rows.push({t,b})};
   [q('.rhero'),q('.card.rep'),...q('.grid').children].forEach(el=>{const r=el.getBoundingClientRect();add(r.top-B.top,r.bottom-B.top)});
   rows.sort((a,b)=>a.t-b.t);
   const sx=window.scrollX,sy=window.scrollY;window.scrollTo(0,0);let cv;
-  try{cv=await window.html2canvas(box,{backgroundColor:'#0f1212',scale:SC,logging:false,useCORS:true,scrollX:0,scrollY:0,windowWidth:document.documentElement.clientWidth,windowHeight:window.innerHeight})}finally{window.scrollTo(sx,sy)}
-  const doc=new jsPDF({unit:'mm',format:'a4',compress:true}),PW=210,PH=297,M=10,FT=11,CW=PW-2*M,k=CW/1000,GAP=4;
-  const bg=()=>{doc.setFillColor(15,18,18);doc.rect(0,0,PW,PH,'F')};
-  bg();let y=M;
-  const put=(t,b)=>{const hp=b-t,hm=hp*k;
-   if(y+hm>PH-FT&&y>M+1){doc.addPage();bg();y=M}
-   const tc=document.createElement('canvas');tc.width=cv.width;tc.height=Math.max(1,Math.round(hp*SC));
-   tc.getContext('2d').drawImage(cv,0,Math.round(t*SC),cv.width,tc.height,0,0,cv.width,tc.height);
-   doc.addImage(tc.toDataURL('image/jpeg',.9),'JPEG',M,y,CW,hm,undefined,'FAST');y+=hm+GAP};
-  const maxP=(PH-FT-M)/k;
-  rows.forEach(r=>{let t=r.t;while(r.b-t>maxP){put(t,t+maxP);t+=maxP}put(t,r.b)});
+  try{cv=await window.html2canvas(box,{backgroundColor:th.hex,scale:SC,logging:false,useCORS:true,scrollX:0,scrollY:0,windowWidth:document.documentElement.clientWidth,windowHeight:window.innerHeight})}finally{window.scrollTo(sx,sy)}
+  const doc=new jsPDF({unit:'mm',format:'a4',compress:true}),PW=210,PH=297,M=10,FT=11,AV=PH-FT-M,GAP=4,K0=(PW-2*M)/1000;
+  const segs=[];rows.forEach(r=>{let t=r.t;const mx=AV/K0;while(r.b-t>mx){segs.push({t,b:t+mx});t+=mx}segs.push({t,b:r.b})});
+  const plan=k=>{const pg=[[]];let y=0;segs.forEach(g=>{const h=(g.b-g.t)*k;if(y>0&&y+h>AV){pg.push([]);y=0}pg[pg.length-1].push({...g,h});y+=h+GAP});return pg};
+  let K=K0,pages=plan(K0);
+  for(let s=.98;s>=.84;s-=.02){const p=plan(K0*s);if(p.length<pages.length){K=K0*s;pages=p;break}}
+  const CW=1000*K,X=(PW-CW)/2;
+  const bg=()=>{doc.setFillColor(...th.bg);doc.rect(0,0,PW,PH,'F')};
+  pages.forEach((pg,pi)=>{
+   if(pi)doc.addPage();bg();
+   const used=pg.reduce((a,g)=>a+g.h,0),free=AV-used-GAP*(pg.length-1),last=pi===pages.length-1;
+   const gap=pg.length>1&&!last?Math.min(9,GAP+free/(pg.length-1)):GAP;
+   let y=M;
+   pg.forEach(g=>{const tc=document.createElement('canvas');tc.width=cv.width;tc.height=Math.max(1,Math.round((g.b-g.t)*SC));
+    tc.getContext('2d').drawImage(cv,0,Math.round(g.t*SC),cv.width,tc.height,0,0,cv.width,tc.height);
+    doc.addImage(tc.toDataURL('image/jpeg',.9),'JPEG',X,y,CW,g.h,undefined,'FAST');y+=g.h+gap});
+  });
   const n=doc.getNumberOfPages();
-  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,120,114);doc.text(`Escol.ai · Perfil ideal · ${o.empresa||''}`,M,PH-5);doc.text(`${i}/${n}`,PW-M,PH-5,{align:'right'})}
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...th.foot);doc.text(`Escol.ai · Perfil ideal · ${o.empresa||''}`,X,PH-5);doc.text(`${i}/${n}`,PW-X,PH-5,{align:'right'})}
   doc.setProperties({title:`Perfil ideal - ${o.empresa||''}`,subject:'Relatório de perfil ideal',author:'Escol.ai',creator:'Escol.ai'});
   return doc;
  }finally{box.remove()}
 }
-async function buildPdf(o){
+async function buildPdf(o,theme){
  const J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error('jspdf');
- try{return await makePdfVisual(o,J)}catch(e){console.warn('PDF visual falhou, usando o simples',e);return makePdf(o,J)}
+ try{return await makePdfVisual(o,J,theme||pdfTheme)}catch(e){console.warn('PDF visual falhou, usando o simples',e);return makePdf(o,J)}
 }
 
 async function copy(t){try{await navigator.clipboard.writeText(t);$('#cpMsg').textContent='Copiado.'}catch(e){$('#cpMsg').textContent='O navegador bloqueou a cópia. Tente de novo ou baixe o PDF.'}}
@@ -935,7 +956,7 @@ async function mediaFor(){
  try{m.logo=document.querySelector('.logo').src.split(',')[1]}catch(e){}
  try{const c=document.createElement('canvas');c.width=640;c.height=8;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,640,0);[[0,'#c83e4d'],[.42,'#e1c2a7'],[.74,'#6d5edd'],[1,'#4d2fe0']].forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,640,8);m.grad=c.toDataURL('image/png').split(',')[1]}catch(e){}
  try{m.radar=await radarPng(last)}catch(e){}
- try{if(window.jspdf)m.pdf=(await buildPdf(last)).output('datauristring').split(',')[1]}catch(e){}
+ try{if(window.jspdf)m.pdf=(await buildPdf(last,'dark')).output('datauristring').split(',')[1]}catch(e){}
  return m;
 }
 async function sendNow(){
@@ -1017,6 +1038,7 @@ function capaHide(){
  c.classList.add('leave');setTimeout(done,560);
 }
 $('#start').addEventListener('click',capaHide);
+$$('.pdft button').forEach(b=>b.addEventListener('click',()=>{pdfTheme=b.dataset.pt;$$('.pdft button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}));
 $('#f').addEventListener('input',()=>{if($('#err').textContent)$('#err').textContent=''});
 
 function renderAll(){rEmp();rHab();rArea();rRank();rScales();rComp();rReq()}
